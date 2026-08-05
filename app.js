@@ -2,6 +2,7 @@ const MANIFEST_URL = 'assets/kawaii-sushi-hexa/manifest.json';
 const STORAGE_KEY = 'hexa-skill-progress-v1';
 const state = { manifest: null, characters: [], currentId: null };
 const $ = (selector) => document.querySelector(selector);
+const BASIS_LABELS = { sole_true: 'ソルエルダ基準', sole_false: '欠片基準', chart: '海外チャート由来' };
 
 document.addEventListener('DOMContentLoaded', initialize);
 
@@ -25,13 +26,16 @@ function bindEvents() {
   $('#cancel-dialog').addEventListener('click', () => $('#character-dialog').close());
   $('#character-form').addEventListener('submit', saveCharacter);
   $('#delete-character').addEventListener('click', deleteCharacter);
-  document.querySelectorAll('[data-basis]').forEach((button) => button.addEventListener('click', () => {
+  $('#basis-switch').addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-basis]');
+    if (!button) return;
     const character = currentCharacter();
     if (!character || character.basis === button.dataset.basis) return;
     character.basis = button.dataset.basis;
     persist();
     render();
-  }));
+  });
+  $('#input-job').addEventListener('change', () => renderBasisOptions($('#input-job').value));
 }
 
 function render() {
@@ -58,13 +62,15 @@ function renderCharacterList() {
 
 function renderTracker(character) {
   const job = getJob(character.jobId);
-  const steps = job.bases[character.basis] || [];
-  const completed = new Set(character.progress?.[character.basis] || []);
+  const basis = resolveBasis(job, character.basis);
+  if (character.basis !== basis) { character.basis = basis; persist(); }
+  const steps = job.bases[basis] || [];
+  const completed = new Set(character.progress?.[basis] || []);
   $('#character-name').textContent = character.name;
   $('#job-name').textContent = job.name;
   $('#job-character-image').src = assetUrl(job.id, job.character);
   $('#job-character-image').alt = `${job.name}のキャラクター`;
-  document.querySelectorAll('[data-basis]').forEach((button) => button.classList.toggle('selected', button.dataset.basis === character.basis));
+  $('#basis-switch').innerHTML = Object.keys(job.bases).map((key) => `<button data-basis="${key}" class="${key === basis ? 'selected' : ''}">${BASIS_LABELS[key] || key}</button>`).join('');
   $('#progress-text').textContent = `${completed.size} / ${steps.length} 完了`;
   $('#progress-bar').style.width = `${steps.length ? completed.size / steps.length * 100 : 0}%`;
 
@@ -100,7 +106,7 @@ function openDialog(character) {
   $('#input-name').value = character?.name || '';
   $('#input-job').innerHTML = state.manifest.jobs.map((job) => `<option value="${job.id}">${escapeHtml(job.name)}</option>`).join('');
   $('#input-job').value = character?.jobId || state.manifest.jobs[0].id;
-  $('#input-basis').value = character?.basis || 'sole_true';
+  renderBasisOptions($('#input-job').value, character?.basis);
   $('#delete-character').hidden = !character;
   $('#character-dialog').showModal();
 }
@@ -133,6 +139,13 @@ function deleteCharacter() {
 
 function assetUrl(jobId, path) { return `assets/kawaii-sushi-hexa/${jobId}/${String(path).replace(/^\.\//, '')}`; }
 function getJob(id) { return state.manifest.jobs.find((job) => job.id === id); }
+function resolveBasis(job, preferred) { return job.bases[preferred] ? preferred : (job.bases.chart ? 'chart' : Object.keys(job.bases)[0]); }
+function renderBasisOptions(jobId, selected) {
+  const job = getJob(jobId);
+  const basis = resolveBasis(job, selected);
+  $('#input-basis').innerHTML = Object.keys(job.bases).map((key) => `<option value="${key}">${BASIS_LABELS[key] || key}</option>`).join('');
+  $('#input-basis').value = basis;
+}
 function currentCharacter() { return state.characters.find((character) => character.id === state.currentId); }
 function persist() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.characters)); }
 function loadCharacters() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch { return []; } }
