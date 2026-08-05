@@ -74,31 +74,34 @@ function renderTracker(character) {
   if (character.basis !== basis) { character.basis = basis; persist(); }
   const steps = job.bases[basis] || [];
   const completed = normalizeCompletedSteps(steps, new Set(character.progress?.[basis] || []));
+  const visibleSteps = steps.filter((step) => !isHiddenLinkedCoreStep(step));
   $('#character-name').textContent = character.name;
   $('#job-name').textContent = job.name;
   $('#job-character-image').src = assetUrl(job.id, job.character);
   $('#job-character-image').alt = `${job.name}のキャラクター`;
   $('#basis-switch').innerHTML = Object.keys(job.bases).map((key) => `<button data-basis="${key}" class="${key === basis ? 'selected' : ''}">${BASIS_LABELS[key] || key}</button>`).join('');
-  $('#progress-text').textContent = `${completed.size} / ${steps.length} 完了`;
-  $('#progress-bar').style.width = `${steps.length ? completed.size / steps.length * 100 : 0}%`;
-  renderMaterialSummary(steps, completed);
+  const visibleCompleted = visibleSteps.filter((step) => completed.has(step.order));
+  $('#progress-text').textContent = `${visibleCompleted.length} / ${visibleSteps.length} 完了`;
+  $('#progress-bar').style.width = `${visibleSteps.length ? visibleCompleted.length / visibleSteps.length * 100 : 0}%`;
+  renderMaterialSummary(visibleSteps, steps, completed);
 
   const list = $('#step-list');
   list.innerHTML = '';
-  steps.forEach((step) => {
+  visibleSteps.forEach((step) => {
     const done = completed.has(step.order);
+    const skillName = displaySkillName(step);
     const item = document.createElement('li');
     item.className = `step ${done ? 'done' : ''}`;
-    item.innerHTML = `<button class="icon-button" aria-pressed="${done}" title="${escapeHtml(step.skill)} Lv.${step.targetLevel}"><img loading="lazy" src="${assetUrl(job.id, step.icon)}" alt="${escapeHtml(step.skill)}"><span class="order">${step.order}</span><span class="level">Lv.${step.targetLevel}</span>${step.statSlot ? `<span class="roman">${step.statSlot}</span>` : ''}</button><p>${escapeHtml(step.skill)}</p>`;
+    item.innerHTML = `<button class="icon-button" aria-pressed="${done}" title="${escapeHtml(skillName)} Lv.${step.targetLevel}"><img loading="lazy" src="${assetUrl(job.id, step.icon)}" alt="${escapeHtml(skillName)}"><span class="order">${step.order}</span><span class="level">Lv.${step.targetLevel}</span>${step.statSlot ? `<span class="roman">${step.statSlot}</span>` : ''}</button><p>${escapeHtml(skillName)}</p>`;
     item.querySelector('button').addEventListener('click', () => toggleStep(character, step, !done));
     list.append(item);
   });
 }
 
-function renderMaterialSummary(steps, completed) {
-  const totals = calculateRemainingMaterials(steps, completed);
-  const next = steps.find((step) => !completed.has(step.order));
-  const nextCost = next ? calculateStepCost(next, steps, completed) : null;
+function renderMaterialSummary(visibleSteps, allSteps, completed) {
+  const totals = calculateRemainingMaterials(allSteps, completed);
+  const next = visibleSteps.find((step) => !completed.has(step.order));
+  const nextCost = next ? calculateStepCost(next, allSteps, completed) : null;
   const nextText = !next ? 'この強化順は完了です' : nextCost
     ? `${escapeHtml(next.skill)} Lv.${next.targetLevel}まで　ソルエルダ ${nextCost.erda} ／ 欠片 ${nextCost.fragments}`
     : `${escapeHtml(next.skill)} Lv.${next.targetLevel}まで　HEXAステータスは対象外`;
@@ -151,6 +154,17 @@ function coreKey(step) {
   if (/4114100[01]\.(png|webp)$/i.test(source)) return 'hayato:kasumi-zanei';
   if (/4114100[45]\.(png|webp)$/i.test(source)) return 'hayato:mikazuki-chinmoku';
   return `${source || `${step.skill}:${step.icon}`}:${step.statSlot || ''}`;
+}
+
+function isHiddenLinkedCoreStep(step) {
+  return /4114100[15]\.(png|webp)$/i.test(String(step.sourceIcon || ''));
+}
+
+function displaySkillName(step) {
+  const source = String(step.sourceIcon || '');
+  if (/41141000\.(png|webp)$/i.test(source)) return '[迅速] 霞斬り・陸／残影斬り・陸';
+  if (/41141004\.(png|webp)$/i.test(source)) return '[迅速] 三日月斬り・陸／沈黙ノ軌跡・陸';
+  return step.skill;
 }
 
 function normalizeCompletedSteps(steps, savedCompleted) {
