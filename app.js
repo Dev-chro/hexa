@@ -73,7 +73,7 @@ function renderTracker(character) {
   const basis = resolveBasis(job, character.basis);
   if (character.basis !== basis) { character.basis = basis; persist(); }
   const steps = job.bases[basis] || [];
-  const completed = new Set(character.progress?.[basis] || []);
+  const completed = normalizeCompletedSteps(steps, new Set(character.progress?.[basis] || []));
   $('#character-name').textContent = character.name;
   $('#job-name').textContent = job.name;
   $('#job-character-image').src = assetUrl(job.id, job.character);
@@ -110,7 +110,7 @@ function renderMaterialSummary(steps, completed) {
 function calculateRemainingMaterials(steps, completed) {
   const cores = new Map();
   steps.filter((step) => step.skill !== 'HEXAステータス').forEach((step) => {
-    const key = step.sourceIcon || `${step.skill}:${step.icon}`;
+    const key = coreKey(step);
     const type = inferCoreType(step);
     const core = cores.get(key) || { type, current: type === 'origin' ? 1 : 0, target: 0 };
     core.target = Math.max(core.target, Number(step.targetLevel));
@@ -123,8 +123,8 @@ function calculateRemainingMaterials(steps, completed) {
 function calculateStepCost(step, steps, completed) {
   if (step.skill === 'HEXAステータス') return null;
   const type = inferCoreType(step);
-  const key = step.sourceIcon || `${step.skill}:${step.icon}`;
-  const current = Math.max(type === 'origin' ? 1 : 0, ...steps.filter((item) => (item.sourceIcon || `${item.skill}:${item.icon}`) === key && completed.has(item.order)).map((item) => Number(item.targetLevel)));
+  const key = coreKey(step);
+  const current = Math.max(type === 'origin' ? 1 : 0, ...steps.filter((item) => coreKey(item) === key && completed.has(item.order)).map((item) => Number(item.targetLevel)));
   return rangeCost(type, current, Number(step.targetLevel));
 }
 
@@ -145,13 +145,31 @@ function rangeCost(type, fromLevel, toLevel) {
 
 function addCost(left, right) { return { erda: left.erda + right.erda, fragments: left.fragments + right.fragments }; }
 
+function coreKey(step) {
+  const source = String(step.sourceIcon || '');
+  // ハヤトは各連携スキルの表示用アイコンが別でも、ゲーム内では1つのHEXA片コアになる。
+  if (/4114100[01]\.(png|webp)$/i.test(source)) return 'hayato:kasumi-zanei';
+  if (/4114100[45]\.(png|webp)$/i.test(source)) return 'hayato:mikazuki-chinmoku';
+  return `${source || `${step.skill}:${step.icon}`}:${step.statSlot || ''}`;
+}
+
+function normalizeCompletedSteps(steps, savedCompleted) {
+  const highestLevelByCore = new Map();
+  steps.forEach((step) => {
+    if (!savedCompleted.has(step.order)) return;
+    const key = coreKey(step);
+    highestLevelByCore.set(key, Math.max(highestLevelByCore.get(key) || 0, Number(step.targetLevel)));
+  });
+  return new Set(steps.filter((step) => Number(step.targetLevel) <= (highestLevelByCore.get(coreKey(step)) || 0)).map((step) => step.order));
+}
+
 function toggleStep(character, step, completed) {
   const job = getJob(character.jobId);
   const steps = job.bases[character.basis] || [];
-  const current = new Set(character.progress?.[character.basis] || []);
+  const current = normalizeCompletedSteps(steps, new Set(character.progress?.[character.basis] || []));
   const affected = completed
-    ? steps.filter((item) => item.skill === step.skill && (item.statSlot || '') === (step.statSlot || '') && item.targetLevel <= step.targetLevel).map((item) => item.order)
-    : [step.order];
+    ? steps.filter((item) => coreKey(item) === coreKey(step) && item.targetLevel <= step.targetLevel).map((item) => item.order)
+    : steps.filter((item) => coreKey(item) === coreKey(step) && item.targetLevel >= step.targetLevel).map((item) => item.order);
   affected.forEach((order) => completed ? current.add(order) : current.delete(order));
   character.progress ||= {};
   character.progress[character.basis] = [...current];
