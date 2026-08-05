@@ -3,6 +3,14 @@ const STORAGE_KEY = 'hexa-skill-progress-v1';
 const state = { manifest: null, characters: [], currentId: null };
 const $ = (selector) => document.querySelector(selector);
 const BASIS_LABELS = { sole_true: 'ソルエルダ基準', sole_false: '欠片基準', chart: '海外チャート由来' };
+const COST_TABLES = {
+  // Each array is the cost for level n -> n + 1. Index 0 is the activation cost.
+  origin: [[0,0],[1,30],[1,35],[1,40],[2,45],[2,50],[2,55],[3,60],[3,65],[10,200],[3,80],[3,90],[4,100],[4,110],[4,120],[4,130],[4,140],[4,150],[5,160],[15,350],[5,170],[5,180],[5,190],[5,200],[5,210],[6,220],[6,230],[6,240],[7,250],[20,500]],
+  skill: [[5,100],[1,30],[1,35],[1,40],[2,45],[2,50],[2,55],[3,60],[3,65],[10,200],[3,80],[3,90],[4,100],[4,110],[4,120],[4,130],[4,140],[4,150],[5,160],[15,350],[5,170],[5,180],[5,190],[5,200],[5,210],[6,220],[6,230],[6,240],[7,250],[20,500]],
+  mastery: [[3,50],[1,15],[1,18],[1,20],[1,23],[1,25],[1,28],[2,30],[2,33],[5,100],[2,40],[2,45],[2,50],[2,55],[2,60],[2,65],[2,70],[2,75],[3,80],[8,175],[3,85],[3,90],[3,95],[3,100],[3,105],[3,110],[3,115],[3,120],[4,125],[10,250]],
+  boost: [[4,75],[1,23],[1,27],[1,30],[2,34],[2,38],[2,42],[3,45],[3,49],[8,150],[3,60],[3,68],[3,75],[3,83],[3,90],[3,98],[3,105],[3,113],[4,120],[12,263],[4,128],[4,135],[4,143],[4,150],[4,158],[5,165],[5,173],[5,180],[6,188],[15,375]],
+  common: [[7,125],[2,38],[2,44],[2,50],[3,57],[3,63],[3,69],[5,75],[5,82],[14,300],[5,110],[5,124],[6,138],[6,152],[6,165],[6,179],[6,193],[6,207],[7,220],[17,525],[7,234],[7,248],[7,262],[7,275],[7,289],[9,303],[9,317],[9,330],[10,344],[20,750]],
+};
 
 document.addEventListener('DOMContentLoaded', initialize);
 
@@ -73,6 +81,7 @@ function renderTracker(character) {
   $('#basis-switch').innerHTML = Object.keys(job.bases).map((key) => `<button data-basis="${key}" class="${key === basis ? 'selected' : ''}">${BASIS_LABELS[key] || key}</button>`).join('');
   $('#progress-text').textContent = `${completed.size} / ${steps.length} 完了`;
   $('#progress-bar').style.width = `${steps.length ? completed.size / steps.length * 100 : 0}%`;
+  renderMaterialSummary(steps, completed);
 
   const list = $('#step-list');
   list.innerHTML = '';
@@ -85,6 +94,56 @@ function renderTracker(character) {
     list.append(item);
   });
 }
+
+function renderMaterialSummary(steps, completed) {
+  const totals = calculateRemainingMaterials(steps, completed);
+  const next = steps.find((step) => !completed.has(step.order));
+  const nextCost = next ? calculateStepCost(next, steps, completed) : null;
+  const nextText = !next ? 'この強化順は完了です' : nextCost
+    ? `${escapeHtml(next.skill)} Lv.${next.targetLevel}まで　ソルエルダ ${nextCost.erda} ／ 欠片 ${nextCost.fragments}`
+    : `${escapeHtml(next.skill)} Lv.${next.targetLevel}まで　HEXAステータスは対象外`;
+  $('#material-summary').innerHTML = `
+    <article><span>次の推奨強化</span><strong>${nextText}</strong></article>
+    <article><span>強化順の残必要量</span><strong>ソルエルダ ${totals.erda.toLocaleString()} ／ 欠片 ${totals.fragments.toLocaleString()}</strong><small>HEXAステータス分は含みません</small></article>`;
+}
+
+function calculateRemainingMaterials(steps, completed) {
+  const cores = new Map();
+  steps.filter((step) => step.skill !== 'HEXAステータス').forEach((step) => {
+    const key = step.sourceIcon || `${step.skill}:${step.icon}`;
+    const type = inferCoreType(step);
+    const core = cores.get(key) || { type, current: type === 'origin' ? 1 : 0, target: 0 };
+    core.target = Math.max(core.target, Number(step.targetLevel));
+    if (completed.has(step.order)) core.current = Math.max(core.current, Number(step.targetLevel));
+    cores.set(key, core);
+  });
+  return [...cores.values()].reduce((total, core) => addCost(total, rangeCost(core.type, core.current, core.target)), { erda: 0, fragments: 0 });
+}
+
+function calculateStepCost(step, steps, completed) {
+  if (step.skill === 'HEXAステータス') return null;
+  const type = inferCoreType(step);
+  const key = step.sourceIcon || `${step.skill}:${step.icon}`;
+  const current = Math.max(type === 'origin' ? 1 : 0, ...steps.filter((item) => (item.sourceIcon || `${item.skill}:${item.icon}`) === key && completed.has(item.order)).map((item) => Number(item.targetLevel)));
+  return rangeCost(type, current, Number(step.targetLevel));
+}
+
+function inferCoreType(step) {
+  if (step.skill === 'ソル・ヘカテ' || step.skill === 'ソル・ヤヌス') return 'common';
+  const source = String(step.sourceIcon || '');
+  if (/41500\.(png|webp)$/i.test(source)) return 'origin';
+  if (/415\d+\.(png|webp)$/i.test(source)) return 'skill';
+  if (/\/4000\d+\.(png|webp)$/i.test(source)) return 'boost';
+  return 'mastery';
+}
+
+function rangeCost(type, fromLevel, toLevel) {
+  const table = COST_TABLES[type];
+  if (!table || toLevel <= fromLevel) return { erda: 0, fragments: 0 };
+  return table.slice(fromLevel, toLevel).reduce((total, [erda, fragments]) => ({ erda: total.erda + erda, fragments: total.fragments + fragments }), { erda: 0, fragments: 0 });
+}
+
+function addCost(left, right) { return { erda: left.erda + right.erda, fragments: left.fragments + right.fragments }; }
 
 function toggleStep(character, step, completed) {
   const job = getJob(character.jobId);
