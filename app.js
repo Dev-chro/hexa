@@ -43,6 +43,14 @@ function bindEvents() {
     persist();
     render();
   });
+  $('#toggle-completed').addEventListener('click', () => {
+    const character = currentCharacter();
+    if (!character) return;
+    character.hideCompleted ||= {};
+    character.hideCompleted[character.basis] = !character.hideCompleted[character.basis];
+    persist();
+    render();
+  });
   $('#input-job').addEventListener('change', () => renderBasisOptions($('#input-job').value));
 }
 
@@ -75,6 +83,8 @@ function renderTracker(character) {
   const steps = job.bases[basis] || [];
   const completed = normalizeCompletedSteps(steps, new Set(character.progress?.[basis] || []));
   const visibleSteps = steps.filter((step) => !isHiddenLinkedCoreStep(step));
+  const hideCompleted = Boolean(character.hideCompleted?.[basis]);
+  const displaySteps = hideCompleted ? visibleSteps.filter((step) => !completed.has(step.order)) : visibleSteps;
   $('#character-name').textContent = character.name;
   $('#job-name').textContent = job.name;
   $('#job-character-image').src = assetUrl(job.id, job.character);
@@ -84,10 +94,13 @@ function renderTracker(character) {
   $('#progress-text').textContent = `${visibleCompleted.length} / ${visibleSteps.length} 完了`;
   $('#progress-bar').style.width = `${visibleSteps.length ? visibleCompleted.length / visibleSteps.length * 100 : 0}%`;
   renderMaterialSummary(visibleSteps, steps, completed);
+  const toggleCompleted = $('#toggle-completed');
+  toggleCompleted.textContent = hideCompleted ? '完了済みを表示' : '完了済みを非表示';
+  toggleCompleted.setAttribute('aria-pressed', String(hideCompleted));
 
   const list = $('#step-list');
   list.innerHTML = '';
-  visibleSteps.forEach((step) => {
+  displaySteps.forEach((step) => {
     const done = completed.has(step.order);
     const skillName = displaySkillName(step);
     const item = document.createElement('li');
