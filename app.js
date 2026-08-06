@@ -1,4 +1,5 @@
 const MANIFEST_URL = 'assets/kawaii-sushi-hexa/manifest.json';
+const ASSET_VERSION = '20260806-1';
 const STORAGE_KEY = 'hexa-skill-progress-v1';
 const state = { manifest: null, characters: [], currentId: null };
 const $ = (selector) => document.querySelector(selector);
@@ -241,7 +242,7 @@ function deleteCharacter() {
   render();
 }
 
-function assetUrl(jobId, path) { return `assets/kawaii-sushi-hexa/${jobId}/${String(path).replace(/^\.\//, '')}`; }
+function assetUrl(jobId, path) { return `assets/kawaii-sushi-hexa/${jobId}/${String(path).replace(/^\.\//, '')}?v=${ASSET_VERSION}`; }
 function getJob(id) { return state.manifest.jobs.find((job) => job.id === id); }
 function resolveBasis(job, preferred) { return job.bases[preferred] ? preferred : (job.bases.chart ? 'chart' : Object.keys(job.bases)[0]); }
 function renderBasisOptions(jobId, selected) {

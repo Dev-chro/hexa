@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <base target="_top">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <?!= include('Styles'); ?>
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">MapleStory</p>
+        <h1>HEXAスキル進捗管理</h1>
+      </div>
+      <button class="primary" id="addCharacter">＋ キャラクター追加</button>
+    </header>
+
+    <main>
+      <section class="character-area" aria-label="キャラクター選択">
+        <div id="characterList" class="character-list"></div>
+      </section>
+      <section id="emptyState" class="empty-state" hidden>
+        <h2>キャラクターを追加してください</h2>
+        <p>同じ職業のキャラクターも、それぞれ別の進捗として保存できます。</p>
+      </section>
+      <section id="tracker" hidden>
+        <div class="job-header">
+          <img id="jobCharacterImage" alt="" class="job-character">
+          <div>
+            <p id="characterName" class="character-name"></p>
+            <h2 id="jobName"></h2>
+            <div class="basis-switch" role="group" aria-label="強化基準">
+              <button data-basis="sole_true">ソルエルダ基準</button>
+              <button data-basis="sole_false">欠片基準</button>
+            </div>
+          </div>
+          <button class="text-button" id="editCharacter">編集</button>
+        </div>
+        <div class="progress-summary">
+          <span id="progressText"></span>
+          <div class="meter"><span id="progressBar"></span></div>
+        </div>
+        <p class="hint">上位Lvを完了にすると、同じスキルの下位Lvもまとめて完了になります。灰色のアイコンが完了済みです。</p>
+        <ol id="stepList" class="step-list"></ol>
+      </section>
+    </main>
+
+    <dialog id="characterDialog">
+      <form id="characterForm" method="dialog">
+        <h2 id="dialogTitle">キャラクター追加</h2>
+        <input id="editingId" type="hidden">
+        <label>キャラクター名<input id="inputName" required maxlength="40" autocomplete="off"></label>
+        <label>職業<select id="inputJob" required></select></label>
+        <label>表示する強化順<select id="inputBasis"><option value="sole_true">ソルエルダ基準</option><option value="sole_false">欠片基準</option></select></label>
+        <div class="dialog-actions"><button type="button" id="cancelDialog">キャンセル</button><button class="primary" value="default">保存</button></div>
+        <button type="button" class="danger" id="deleteCharacter" hidden>このキャラクターを削除</button>
+      </form>
+    </dialog>
+
+    <div id="loading" class="loading" hidden>読み込み中…</div>
+    <?!= include('Scripts'); ?>
+  </body>
+</html>

@@ -1,0 +1,152 @@
+<script>
+  const state = { jobs: [], characters: [], currentId: null, view: null };
+  const $ = (selector) => document.querySelector(selector);
+
+  document.addEventListener('DOMContentLoaded', init);
+
+  async function init() {
+    bindEvents();
+    await refreshBootstrap();
+  }
+
+  function bindEvents() {
+    $('#addCharacter').addEventListener('click', () => openDialog());
+    $('#editCharacter').addEventListener('click', () => openDialog(state.view.character));
+    $('#cancelDialog').addEventListener('click', () => $('#characterDialog').close());
+    $('#deleteCharacter').addEventListener('click', deleteCurrentCharacter);
+    $('#characterForm').addEventListener('submit', saveCharacter);
+    document.querySelectorAll('[data-basis]').forEach((button) => button.addEventListener('click', async () => {
+      if (!state.view || button.dataset.basis === state.view.basis) return;
+      await call('updateCharacter', { ...state.view.character, basis: button.dataset.basis });
+      await refreshBootstrap(state.currentId);
+    }));
+  }
+
+  async function refreshBootstrap(preferredId) {
+    showLoading(true);
+    try {
+      const data = await call('getBootstrapData');
+      state.jobs = data.jobs;
+      state.characters = data.characters;
+      renderCharacterList();
+      const nextId = preferredId && state.characters.some((character) => character.id === preferredId)
+        ? preferredId : state.currentId && state.characters.some((character) => character.id === state.currentId)
+          ? state.currentId : state.characters[0]?.id;
+      if (nextId) await selectCharacter(nextId);
+      else showEmptyState();
+    } catch (error) { showError(error); }
+    finally { showLoading(false); }
+  }
+
+  async function selectCharacter(id) {
+    state.currentId = id;
+    renderCharacterList();
+    showLoading(true);
+    try {
+      state.view = await call('getCharacterView', id);
+      renderTracker();
+    } catch (error) { showError(error); }
+    finally { showLoading(false); }
+  }
+
+  function renderCharacterList() {
+    const list = $('#characterList');
+    list.innerHTML = '';
+    state.characters.forEach((character) => {
+      const job = state.jobs.find((item) => item.id === character.jobId);
+      const button = document.createElement('button');
+      button.className = `character-card ${character.id === state.currentId ? 'active' : ''}`;
+      button.innerHTML = `<strong>${escapeHtml(character.name)}</strong><span>${escapeHtml(job?.name || '')}</span>`;
+      button.addEventListener('click', () => selectCharacter(character.id));
+      list.appendChild(button);
+    });
+  }
+
+  function renderTracker() {
+    $('#emptyState').hidden = true;
+    $('#tracker').hidden = false;
+    const { character, job, basis, steps, completedOrders } = state.view;
+    $('#characterName').textContent = character.name;
+    $('#jobName').textContent = job.name;
+    $('#jobCharacterImage').src = job.characterImage;
+    $('#jobCharacterImage').alt = `${job.name}のキャラクター`;
+    document.querySelectorAll('[data-basis]').forEach((button) => button.classList.toggle('selected', button.dataset.basis === basis));
+    const completed = new Set(completedOrders);
+    $('#progressText').textContent = `${completed.size} / ${steps.length} 完了`;
+    $('#progressBar').style.width = `${steps.length ? completed.size / steps.length * 100 : 0}%`;
+    const list = $('#stepList');
+    list.innerHTML = '';
+    steps.forEach((step) => {
+      const done = completed.has(step.order);
+      const item = document.createElement('li');
+      item.className = `step ${done ? 'done' : ''}`;
+      item.innerHTML = `<button class="icon-button" aria-pressed="${done}" title="${escapeHtml(step.skill)} Lv.${step.targetLevel}"><img src="${step.icon}" alt="${escapeHtml(step.skill)}"><span class="order">${step.order}</span><span class="level">Lv.${step.targetLevel}</span>${step.statSlot ? `<span class="roman">${step.statSlot}</span>` : ''}</button><p>${escapeHtml(step.skill)}</p>`;
+      item.querySelector('button').addEventListener('click', () => toggleStep(step, !done));
+      list.appendChild(item);
+    });
+  }
+
+  async function toggleStep(step, completed) {
+    // Completing a higher level also completes all earlier levels of the same skill.
+    // HEXA stat I/II/III are kept independent through statSlot.
+    const affectedOrders = completed
+      ? state.view.steps.filter((item) => item.skill === step.skill && item.statSlot === step.statSlot && item.targetLevel <= step.targetLevel).map((item) => item.order)
+      : [step.order];
+    const previous = [...state.view.completedOrders];
+    const previousSet = new Set(previous);
+    state.view.completedOrders = completed
+      ? [...new Set([...previous, ...affectedOrders])]
+      : previous.filter((order) => !affectedOrders.includes(order));
+    renderTracker();
+    try {
+      await call('setStepsCompletion', { characterId: state.currentId, basis: state.view.basis, orders: affectedOrders, completed });
+    } catch (error) {
+      state.view.completedOrders = previousSet.size ? previous : [];
+      renderTracker();
+      showError(error);
+    }
+  }
+
+  function openDialog(character) {
+    $('#dialogTitle').textContent = character ? 'キャラクター編集' : 'キャラクター追加';
+    $('#editingId').value = character?.id || '';
+    $('#inputName').value = character?.name || '';
+    $('#inputJob').innerHTML = state.jobs.map((job) => `<option value="${job.id}">${escapeHtml(job.name)}</option>`).join('');
+    $('#inputJob').value = character?.jobId || state.jobs[0]?.id || '';
+    $('#inputBasis').value = character?.basis || 'sole_true';
+    $('#deleteCharacter').hidden = !character;
+    $('#characterDialog').showModal();
+  }
+
+  async function saveCharacter(event) {
+    event.preventDefault();
+    const id = $('#editingId').value;
+    const input = { id, name: $('#inputName').value, jobId: $('#inputJob').value, basis: $('#inputBasis').value };
+    showLoading(true);
+    try {
+      const saved = id ? await call('updateCharacter', input) : await call('createCharacter', input);
+      $('#characterDialog').close();
+      await refreshBootstrap(saved.id);
+    } catch (error) { showError(error); }
+    finally { showLoading(false); }
+  }
+
+  async function deleteCurrentCharacter() {
+    if (!confirm(`「${state.view.character.name}」と進捗を削除しますか？`)) return;
+    showLoading(true);
+    try {
+      await call('deleteCharacter', state.currentId);
+      $('#characterDialog').close();
+      state.currentId = null;
+      state.view = null;
+      await refreshBootstrap();
+    } catch (error) { showError(error); }
+    finally { showLoading(false); }
+  }
+
+  function showEmptyState() { $('#emptyState').hidden = false; $('#tracker').hidden = true; }
+  function showLoading(value) { $('#loading').hidden = !value; }
+  function showError(error) { alert(error?.message || String(error)); }
+  function escapeHtml(value) { return String(value).replace(/[&<>'"]/g, (char) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', "'":'&#39;', '"':'&quot;' }[char])); }
+  function call(functionName, ...args) { return new Promise((resolve, reject) => google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[functionName](...args)); }
+</script>
