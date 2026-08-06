@@ -1,5 +1,5 @@
 const MANIFEST_URL = 'assets/kawaii-sushi-hexa/manifest.json';
-const ASSET_VERSION = '20260806-1';
+const ASSET_VERSION = '20260806-2';
 const STORAGE_KEY = 'hexa-skill-progress-v1';
 const state = { manifest: null, characters: [], currentId: null };
 const $ = (selector) => document.querySelector(selector);
