@@ -1,6 +1,7 @@
-const MANIFEST_URL = 'assets/kawaii-sushi-hexa/manifest.json';
+const MANIFEST_URL = 'assets/kawaii-sushi-hexa/manifest.json?v=3';
 const ASSET_VERSION = '20260806-2';
-const STORAGE_KEY = 'hexa-skill-progress-v1';
+const LEGACY_STORAGE_KEY = 'hexa-skill-progress-v1';
+const STORAGE_KEY = 'hexa-skill-progress-v2';
 const state = { manifest: null, characters: [], currentId: null };
 const $ = (selector) => document.querySelector(selector);
 const BASIS_LABELS = { sole_true: 'ソルエルダ基準', sole_false: '欠片基準', chart: '海外チャート由来' };
@@ -21,6 +22,7 @@ async function initialize() {
     const response = await fetch(MANIFEST_URL);
     if (!response.ok) throw new Error('職業データを読み込めませんでした。');
     state.manifest = await response.json();
+    if (!state.manifest.legacyProgress) throw new Error('最新の強化順データを読み込めませんでした。');
     state.characters = loadCharacters();
     state.currentId = state.characters[0]?.id ?? null;
     render();
@@ -82,7 +84,8 @@ function renderTracker(character) {
   const basis = resolveBasis(job, character.basis);
   if (character.basis !== basis) { character.basis = basis; persist(); }
   const steps = job.bases[basis] || [];
-  const completed = normalizeCompletedSteps(steps, new Set(character.progress?.[basis] || []));
+  const levels = getCoreLevels(character, basis);
+  const completed = new Set(steps.filter((step) => step.targetLevel <= (levels[coreKey(step)] || 0)).map((step) => step.order));
   const visibleSteps = steps.filter((step) => !isHiddenLinkedCoreStep(step));
   const hideCompleted = Boolean(character.hideCompleted?.[basis]);
   const displaySteps = hideCompleted ? visibleSteps.filter((step) => !completed.has(step.order)) : visibleSteps;
@@ -94,7 +97,7 @@ function renderTracker(character) {
   const visibleCompleted = visibleSteps.filter((step) => completed.has(step.order));
   $('#progress-text').textContent = `${visibleCompleted.length} / ${visibleSteps.length} 完了`;
   $('#progress-bar').style.width = `${visibleSteps.length ? visibleCompleted.length / visibleSteps.length * 100 : 0}%`;
-  renderMaterialSummary(visibleSteps, steps, completed);
+  renderMaterialSummary(visibleSteps, steps, completed, levels);
   const toggleCompleted = $('#toggle-completed');
   toggleCompleted.textContent = hideCompleted ? '完了済みを表示' : '完了済みを非表示';
   toggleCompleted.setAttribute('aria-pressed', String(hideCompleted));
@@ -112,10 +115,10 @@ function renderTracker(character) {
   });
 }
 
-function renderMaterialSummary(visibleSteps, allSteps, completed) {
-  const totals = calculateRemainingMaterials(allSteps, completed);
+function renderMaterialSummary(visibleSteps, allSteps, completed, levels) {
+  const totals = calculateRemainingMaterials(allSteps, levels);
   const next = visibleSteps.find((step) => !completed.has(step.order));
-  const nextCost = next ? calculateStepCost(next, allSteps, completed) : null;
+  const nextCost = next ? calculateStepCost(next, levels) : null;
   const nextText = !next ? 'この強化順は完了です' : nextCost
     ? `${escapeHtml(next.skill)} Lv.${next.targetLevel}まで　ソルエルダ ${nextCost.erda} ／ 欠片 ${nextCost.fragments}`
     : `${escapeHtml(next.skill)} Lv.${next.targetLevel}まで　HEXAステータスは対象外`;
@@ -124,30 +127,30 @@ function renderMaterialSummary(visibleSteps, allSteps, completed) {
     <article><span>強化順の残必要量</span><strong>ソルエルダ ${totals.erda.toLocaleString()} ／ 欠片 ${totals.fragments.toLocaleString()}</strong><small>HEXAステータス分は含みません</small></article>`;
 }
 
-function calculateRemainingMaterials(steps, completed) {
+function calculateRemainingMaterials(steps, levels) {
   const cores = new Map();
   steps.filter((step) => step.skill !== 'HEXAステータス').forEach((step) => {
     const key = coreKey(step);
     const type = inferCoreType(step);
-    const core = cores.get(key) || { type, current: type === 'origin' ? 1 : 0, target: 0 };
+    const core = cores.get(key) || { type, current: Math.max(type === 'origin' ? 1 : 0, levels[key] || 0), target: 0 };
     core.target = Math.max(core.target, Number(step.targetLevel));
-    if (completed.has(step.order)) core.current = Math.max(core.current, Number(step.targetLevel));
     cores.set(key, core);
   });
   return [...cores.values()].reduce((total, core) => addCost(total, rangeCost(core.type, core.current, core.target)), { erda: 0, fragments: 0 });
 }
 
-function calculateStepCost(step, steps, completed) {
+function calculateStepCost(step, levels) {
   if (step.skill === 'HEXAステータス') return null;
   const type = inferCoreType(step);
   const key = coreKey(step);
-  const current = Math.max(type === 'origin' ? 1 : 0, ...steps.filter((item) => coreKey(item) === key && completed.has(item.order)).map((item) => Number(item.targetLevel)));
+  const current = Math.max(type === 'origin' ? 1 : 0, levels[key] || 0);
   return rangeCost(type, current, Number(step.targetLevel));
 }
 
 function inferCoreType(step) {
   if (step.skill === 'ソル・ヘカテ' || step.skill === 'ソル・ヤヌス') return 'common';
   const source = String(step.sourceIcon || '');
+  if (/\/500001\d{3}\.png$/i.test(source)) return 'common';
   if (/41500\.(png|webp)$/i.test(source)) return 'origin';
   if (/415\d+\.(png|webp)$/i.test(source)) return 'skill';
   if (/\/4000\d+\.(png|webp)$/i.test(source)) return 'boost';
@@ -181,26 +184,39 @@ function displaySkillName(step) {
   return step.skill;
 }
 
-function normalizeCompletedSteps(steps, savedCompleted) {
-  const highestLevelByCore = new Map();
-  steps.forEach((step) => {
-    if (!savedCompleted.has(step.order)) return;
-    const key = coreKey(step);
-    highestLevelByCore.set(key, Math.max(highestLevelByCore.get(key) || 0, Number(step.targetLevel)));
+function getCoreLevels(character, basis) {
+  return character.coreLevels?.[character.jobId]?.[basis] || {};
+}
+
+function migrateProgress(characters, legacyProgress) {
+  return characters.map(({ progress, ...character }) => {
+    const bases = {};
+    for (const [basis, orders] of Object.entries(progress || {})) {
+      const levels = bases[basis] = {};
+      const legacySteps = legacyProgress[character.jobId]?.[basis];
+      for (const order of orders) {
+        const previous = legacySteps?.[order];
+        if (!previous) continue;
+        const [sourceIcon, statSlot, level] = previous;
+        const key = coreKey({ sourceIcon, statSlot });
+        levels[key] = Math.max(levels[key] || 0, level);
+      }
+    }
+    return { ...character, coreLevels: { [character.jobId]: bases } };
   });
-  return new Set(steps.filter((step) => Number(step.targetLevel) <= (highestLevelByCore.get(coreKey(step)) || 0)).map((step) => step.order));
 }
 
 function toggleStep(character, step, completed) {
   const job = getJob(character.jobId);
   const steps = job.bases[character.basis] || [];
-  const current = normalizeCompletedSteps(steps, new Set(character.progress?.[character.basis] || []));
-  const affected = completed
-    ? steps.filter((item) => coreKey(item) === coreKey(step) && item.targetLevel <= step.targetLevel).map((item) => item.order)
-    : steps.filter((item) => coreKey(item) === coreKey(step) && item.targetLevel >= step.targetLevel).map((item) => item.order);
-  affected.forEach((order) => completed ? current.add(order) : current.delete(order));
-  character.progress ||= {};
-  character.progress[character.basis] = [...current];
+  const key = coreKey(step);
+  const levels = getCoreLevels(character, character.basis);
+  levels[key] = completed ? step.targetLevel : Math.max(0, ...steps
+    .filter((item) => coreKey(item) === key && item.targetLevel < step.targetLevel)
+    .map((item) => item.targetLevel));
+  character.coreLevels ||= {};
+  character.coreLevels[character.jobId] ||= {};
+  character.coreLevels[character.jobId][character.basis] = levels;
   persist();
   render();
 }
@@ -223,7 +239,7 @@ function saveCharacter(event) {
   if (!input.name) return;
   if (id) Object.assign(state.characters.find((character) => character.id === id), input);
   else {
-    const character = { id: crypto.randomUUID(), ...input, progress: { sole_true: [], sole_false: [] } };
+    const character = { id: crypto.randomUUID(), ...input, coreLevels: {} };
     state.characters.push(character);
     state.currentId = character.id;
   }
@@ -253,5 +269,13 @@ function renderBasisOptions(jobId, selected) {
 }
 function currentCharacter() { return state.characters.find((character) => character.id === state.currentId); }
 function persist() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.characters)); }
-function loadCharacters() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch { return []; } }
+function loadCharacters() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved !== null) return JSON.parse(saved);
+  const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
+  if (legacy === null) return [];
+  const migrated = migrateProgress(JSON.parse(legacy) || [], state.manifest.legacyProgress);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+  return migrated;
+}
 function escapeHtml(value) { return String(value).replace(/[&<>'"]/g, (character) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', "'":'&#39;', '"':'&quot;' }[character])); }
