@@ -25,18 +25,33 @@ def key(step):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--apply', action='store_true')
+    parser.add_argument('--job', help='Update or add only this job ID')
     args = parser.parse_args()
     manifest_path = ROOT / 'manifest.json'
     manifest = json.loads(manifest_path.read_text(encoding='utf-8-sig'))
     page = fetch(URL).decode()
     sections = dict(re.findall(r'<section class="hxg" id="([^"]+)"[^>]*>(.*?)</section>', page, re.S))
-    assert set(sections) == {job['id'] for job in manifest['jobs']}
+    assert {job['id'] for job in manifest['jobs']} <= set(sections)
+    if args.job and args.job not in sections:
+        raise ValueError('Job not found: ' + args.job)
     legacy = manifest.get('legacyProgress')
     if legacy is None:
         legacy = {j['id']: {b: {s['order']: key(s) for s in steps} for b, steps in j['bases'].items()} for j in manifest['jobs']}
     downloads = {}
     changes = []
+    known = {job['id'] for job in manifest['jobs']}
+    for job_id, section in sections.items():
+        if job_id in known or (args.job and args.job != job_id):
+            continue
+        name = unescape(re.search(r'<h3 class="hxg__title"[^>]*>\s*([^<]+)', section)[1]).strip()
+        source = re.search(r'<img class="hxg__chara"[^>]*src="([^"]+)"', section)[1]
+        character = './character_' + source.rsplit('/', 1)[-1]
+        manifest['jobs'].append(dict(id=job_id, name=name, character=character,
+                                    source=URL + '#' + job_id, bases={}))
+        downloads[ROOT / job_id / character] = source
     for job in manifest['jobs']:
+        if args.job and job['id'] != args.job:
+            continue
         icons = {s['sourceIcon']: s['icon'] for steps in job['bases'].values() for s in steps}
         bases = {}
         for basis, pane in re.findall(r'data-pane="([^"]+)"[^>]*>.*?<ol class="hxg__flow"[^>]*>(.*?)</ol>', sections[job['id']], re.S):
@@ -55,9 +70,9 @@ def main():
                                  icon=icons[source], sourceIcon=source))
             assert rows and [s['order'] for s in rows] == list(range(1, len(rows) + 1))
             bases[basis] = rows
-        assert bases.keys() == job['bases'].keys()
+        assert not job['bases'] or bases.keys() == job['bases'].keys()
         for basis, rows in bases.items():
-            old = job['bases'][basis]
+            old = job['bases'].get(basis, [])
             if old != rows:
                 removed = Counter(map(tuple, map(key, old))) - Counter(map(tuple, map(key, rows)))
                 changes.append((job['id'], basis, len(old), len(rows), sum(removed.values())))
@@ -67,6 +82,7 @@ def main():
     if args.apply:
         payloads = {source: fetch(urljoin(URL, source)) for source in set(downloads.values())}
         for target, source in downloads.items():
+            target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(payloads[source])
         manifest.update(retrievedAt=datetime.now(timezone.utc).isoformat(), legacyProgress=legacy)
         manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

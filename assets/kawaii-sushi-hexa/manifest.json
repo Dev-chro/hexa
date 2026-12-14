@@ -1,6 +1,6 @@
 {
   "source": "https://kawaii-sushi.com/maplestory/job/hexa-skill-order/",
-  "retrievedAt": "2026-11-15T06:28:27.677428+00:00",
+  "retrievedAt": "2026-12-14T15:17:20.497418+00:00",
   "note": "Icons are retrieved from the cited source for local prototyping. Confirm rights before republishing them.",
   "jobs": [
     {
@@ -105385,6 +105385,2162 @@
             "statSlot": null,
             "icon": "./new_500001066.png",
             "sourceIcon": "/images/hexaskill/jms/500001066.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lethe",
+      "name": "レテ",
+      "character": "./character_lethe.webp",
+      "source": "https://kawaii-sushi.com/maplestory/job/hexa-skill-order/#lethe",
+      "bases": {
+        "sole_true": [
+          {
+            "order": 1,
+            "skill": "インプリント",
+            "targetLevel": 1,
+            "statSlot": null,
+            "icon": "./new_192140000.png",
+            "sourceIcon": "/images/hexaskill/jms/192140000.png"
+          },
+          {
+            "order": 2,
+            "skill": "インペル",
+            "targetLevel": 1,
+            "statSlot": null,
+            "icon": "./new_192141015.png",
+            "sourceIcon": "/images/hexaskill/jms/192141015.png"
+          },
+          {
+            "order": 3,
+            "skill": "インヴォーク：テンプラー",
+            "targetLevel": 1,
+            "statSlot": null,
+            "icon": "./new_192140011.png",
+            "sourceIcon": "/images/hexaskill/jms/192140011.png"
+          },
+          {
+            "order": 4,
+            "skill": "インヴォーク：バルガル",
+            "targetLevel": 1,
+            "statSlot": null,
+            "icon": "./new_192141005.png",
+            "sourceIcon": "/images/hexaskill/jms/192141005.png"
+          },
+          {
+            "order": 5,
+            "skill": "インヴォーク：テンプラー",
+            "targetLevel": 7,
+            "statSlot": null,
+            "icon": "./new_192140011.png",
+            "sourceIcon": "/images/hexaskill/jms/192140011.png"
+          },
+          {
+            "order": 6,
+            "skill": "インプリント",
+            "targetLevel": 7,
+            "statSlot": null,
+            "icon": "./new_192140000.png",
+            "sourceIcon": "/images/hexaskill/jms/192140000.png"
+          },
+          {
+            "order": 7,
+            "skill": "インヴォーク：バルガル",
+            "targetLevel": 7,
+            "statSlot": null,
+            "icon": "./new_192141005.png",
+            "sourceIcon": "/images/hexaskill/jms/192141005.png"
+          },
+          {
+            "order": 8,
+            "skill": "ソル・ヘカテ",
+            "targetLevel": 1,
+            "statSlot": null,
+            "icon": "./new_icon.webp",
+            "sourceIcon": "/images/job/sol-hecate/icon.webp"
+          },
+          {
+            "order": 9,
+            "skill": "チェーンコマンド",
+            "targetLevel": 1,
+            "statSlot": null,
+            "icon": "./new_400021171.png",
+            "sourceIcon": "/images/hexaskill/jms/400021171.png"
+          },
+          {
+            "order": 10,
+            "skill": "インヴォーク：テンプラー",
+            "targetLevel": 9,
+            "statSlot": null,
+            "icon": "./new_192140011.png",
+            "sourceIcon": "/images/hexaskill/jms/192140011.png"
+          },
+          {
+            "order": 11,
+            "skill": "プライマルフューリーⅥ",
+            "targetLevel": 1,
+            "statSlot": null,
+            "icon": "./new_500001136.png",
+            "sourceIcon": "/images/hexaskill/jms/500001136.png"
+          },
+          {
+            "order": 12,
+            "skill": "インペル",
+            "targetLevel": 7,
+            "statSlot": null,
+            "icon": "./new_192141015.png",
+            "sourceIcon": "/images/hexaskill/jms/192141015.png"
+          },
+          {
+            "order": 13,
+            "skill": "インヴォーク：テンプラー",
+            "targetLevel": 18,
+            "statSlot": null,
+            "icon": "./new_192140011.png",
+            "sourceIcon": "/images/hexaskill/jms/192140011.png"
+          },
+          {
+            "order": 14,
+            "skill": "インプリント",
+            "targetLevel": 9,
+            "statSlot": null,
+            "icon": "./new_192140000.png",
+            "sourceIcon": "/images/hexaskill/jms/192140000.png"
+          },
+          {
+            "order": 15,
+            "skill": "インヴォーク：バルガル",
+            "targetLevel": 9,
+            "statSlot": null,
+            "icon": "./new_192141005.png",
+            "sourceIcon": "/images/hexaskill/jms/192141005.png"
+          },
+          {
+            "order": 16,
+            "skill": "インプリント",
+            "targetLevel": 18,
+            "statSlot": null,
+            "icon": "./new_192140000.png",
+            "sourceIcon": "/images/hexaskill/jms/192140000.png"
+          },
+          {
+            "order": 17,
+            "skill": "インヴォーク：テンプラー",
+            "targetLevel": 19,
+            "statSlot": null,
+            "icon": "./new_192140011.png",
+            "sourceIcon": "/images/hexaskill/jms/192140011.png"
+          },
+          {
+            "order": 18,
+            "skill": "インヴォーク：バルガル",
+            "targetLevel": 18,
+            "statSlot": null,
+            "icon": "./new_192141005.png",
+            "sourceIcon": "/images/hexaskill/jms/192141005.png"
+          },
+          {
+            "order": 19,
+            "skill": "インプリント",
+            "targetLevel": 19,
+            "statSlot": null,
+            "icon": "./new_192140000.png",
+            "sourceIcon": "/images/hexaskill/jms/192140000.png"
+          },
+          {
+            "order": 20,
+            "skill": "インヴォーク：テンプラー",
+            "targetLevel": 28,
+            "statSlot": null,
+            "icon": "./new_192140011.png",
+            "sourceIcon": "/images/hexaskill/jms/192140011.png"
+          },
+          {
+            "order": 21,
+            "skill": "オーバーロード：エターナルゲイズ",
+            "targetLevel": 4,
+            "statSlot": null,
+            "icon": "./new_192141500.png",
+            "sourceIcon": "/images/hexaskill/jms/192141500.png"
+          },
+          {
+            "order": 22,
+            "skill": "アブソリュートレイン",
+            "targetLevel": 1,
+            "statSlot": null,
+            "icon": "./new_192141502.png",
+            "sourceIcon": "/images/hexaskill/jms/192141502.png"
+          },
+          {
+            "order": 23,
+            "skill": "インヴォーク：バルガル",
+            "targetLevel": 19,
+            "statSlot": null,
+            "icon": "./new_192141005.png",
+            "sourceIcon": "/images/hexaskill/jms/192141005.png"
+          },
+          {
+            "order": 24,
+            "skill": "インヴォーク：テンプラー",
+            "targetLevel": 29,
+            "statSlot": null,
+            "icon": "./new_192140011.png",
+            "sourceIcon": "/images/hexaskill/jms/192140011.png"
+          },
+          {
+            "order": 25,
+            "skill": "インペル",
+            "targetLevel": 9,
+            "statSlot": null,
+            "icon": "./new_192141015.png",
+            "sourceIcon": "/images/hexaskill/jms/192141015.png"
+          },
+          {
+            "order": 26,
+            "skill": "インプリント",
+            "targetLevel": 28,
+            "statSlot": null,
+            "icon": "./new_192140000.png",
+            "sourceIcon": "/images/hexaskill/jms/192140000.png"
+          },
+          {
+            "order": 27,
+            "skill": "オーバーロード：テンプラーオンスロート",
+            "targetLevel": 1,
+            "statSlot": null,
+            "icon": "./new_400021168.png",
+            "sourceIcon": "/images/hexaskill/jms/400021168.png"
+          },
+          {
+            "order": 28,
+            "skill": "インヴォーク：バルガル",
+            "targetLevel": 28,
+            "statSlot": null,
+            "icon": "./new_192141005.png",
+            "sourceIcon": "/images/hexaskill/jms/192141005.png"
+          },
+          {
+            "order": 29,
+            "skill": "インプリント",
+            "targetLevel": 29,
+            "statSlot": null,
+            "icon": "./new_192140000.png",
+            "sourceIcon": "/images/hexaskill/jms/192140000.png"
+          },
+          {
+            "order": 30,
+            "skill": "インペル",
+            "targetLevel": 18,
+            "statSlot": null,
+            "icon": "./new_192141015.png",
+            "sourceIcon": "/images/hexaskill/jms/192141015.png"
+          },
+          {
+            "order": 31,
+            "skill": "インヴォーク/オーバーロード：アズラス",
+            "targetLevel": 1,
+            "statSlot": null,
+            "icon": "./new_400021170.png",
+            "sourceIcon": "/images/hexaskill/jms/400021170.png"
+          },
+          {
+            "order": 32,
+            "skill": "インヴォーク：バルガル",
+            "targetLevel": 29,
+            "statSlot": null,
+            "icon": "./new_192141005.png",
+            "sourceIcon": "/images/hexaskill/jms/192141005.png"
+          },
+          {
+            "order": 33,
+            "skill": "オーバーロード：バルガルトライデント",
+            "targetLevel": 1,
+            "statSlot": null,
+            "icon": "./new_400021169.png",
+            "sourceIcon": "/images/hexaskill/jms/400021169.png"
+          },
+          {
+            "order": 34,
+            "skill": "チェーンコマンド",
+            "targetLevel": 6,
+            "statSlot": null,
+            "icon": "./new_400021171.png",
+            "sourceIcon": "/images/hexaskill/jms/400021171.png"
+          },
+          {
+            "order": 35,
+            "skill": "インペル",
+            "targetLevel": 19,
+            "statSlot": null,
+            "icon": "./new_192141015.png",
+            "sourceIcon": "/images/hexaskill/jms/192141015.png"
+          },
+          {
+            "order": 36,
+            "skill": "アブソリュートレイン",
+            "targetLevel": 7,
+            "statSlot": null,
+            "icon": "./new_192141502.png",
+            "sourceIcon": "/images/hexaskill/jms/192141502.png"
+          },
+          {
+            "order": 37,
+            "skill": "ソル・ヘカテ",
+            "targetLevel": 4,
+            "statSlot": null,
+            "icon": "./new_icon.webp",
+            "sourceIcon": "/images/job/sol-hecate/icon.webp"
+          },
+          {
+            "order": 38,
+            "skill": "インペル",
+            "targetLevel": 28,
+            "statSlot": null,
+            "icon": "./new_192141015.png",
+            "sourceIcon": "/images/hexaskill/jms/192141015.png"
+          },
+          {
+            "order": 39,
+            "skill": "オーバーロード：エターナルゲイズ",
+            "targetLevel": 7,
+            "statSlot": null,
+            "icon": "./new_192141500.png",
+            "sourceIcon": "/images/hexaskill/jms/192141500.png"
+          },
+          {
+            "order": 40,
+            "skill": "インペル",
+            "targetLevel": 29,
+            "statSlot": null,
+            "icon": "./new_192141015.png",
+            "sourceIcon": "/images/hexaskill/jms/192141015.png"
+          },
+          {
+            "order": 41,
+            "skill": "インヴォーク：テンプラー",
+            "targetLevel": 30,
+            "statSlot": null,
+            "icon": "./new_192140011.png",
+            "sourceIcon": "/images/hexaskill/jms/192140011.png"
+          },
+          {
+            "order": 42,
+            "skill": "ソル・ヘカテ",
+            "targetLevel": 7,
+            "statSlot": null,
+            "icon": "./new_icon.webp",
+            "sourceIcon": "/images/job/sol-hecate/icon.webp"
+          },
+          {
+            "order": 43,
+            "skill": "オーバーロード：エターナルゲイズ",
+            "targetLevel": 9,
+            "statSlot": null,
+            "icon": "./new_192141500.png",
+            "sourceIcon": "/images/hexaskill/jms/192141500.png"
+          },
+          {
+            "order": 44,
+            "skill": "インプリント",
+            "targetLevel": 30,
+            "statSlot": null,
+            "icon": "./new_192140000.png",
+            "sourceIcon": "/images/hexaskill/jms/192140000.png"
+          },
+          {
+            "order": 45,
+            "skill": "オーバーロード：テンプラーオンスロート",
+            "targetLevel": 4,
+            "statSlot": null,
+            "icon": "./new_400021168.png",
+            "sourceIcon": "/images/hexaskill/jms/400021168.png"
+          },
+          {
+            "order": 46,
+            "skill": "チェーンコマンド",
+            "targetLevel": 12,
+            "statSlot": null,
+            "icon": "./new_400021171.png",
+            "sourceIcon": "/images/hexaskill/jms/400021171.png"
+          },
+          {
+            "order": 47,
+            "skill": "インヴォーク：バルガル",
+            "targetLevel": 30,
+            "statSlot": null,
+            "icon": "./new_192141005.png",
+            "sourceIcon": "/images/hexaskill/jms/192141005.png"
+          },
+          {
+            "order": 48,
+            "skill": "チェーンコマンド",
+            "targetLevel": 18,
+            "statSlot": null,
+            "icon": "./new_400021171.png",
+            "sourceIcon": "/images/hexaskill/jms/400021171.png"
+          },
+          {
+            "order": 49,
+            "skill": "インヴォーク/オーバーロード：アズラス",
+            "targetLevel": 4,
+            "statSlot": null,
+            "icon": "./new_400021170.png",
+            "sourceIcon": "/images/hexaskill/jms/400021170.png"
+          },
+          {
+            "order": 50,
+            "skill": "アブソリュートレイン",
+            "targetLevel": 9,
+            "statSlot": null,
+            "icon": "./new_192141502.png",
+            "sourceIcon": "/images/hexaskill/jms/192141502.png"
+          },
+          {
+            "order": 51,
+            "skill": "オーバーロード：バルガルトライデント",
+            "targetLevel": 4,
+            "statSlot": null,
+            "icon": "./new_400021169.png",
+            "sourceIcon": "/images/hexaskill/jms/400021169.png"
+          },
+          {
+            "order": 52,
+            "skill": "オーバーロード：エターナルゲイズ",
+            "targetLevel": 18,
+            "statSlot": null,
+            "icon": "./new_192141500.png",
+            "sourceIcon": "/images/hexaskill/jms/192141500.png"
+          },
+          {
+            "order": 53,
+            "skill": "プライマルフューリーⅥ",
+            "targetLevel": 7,
+            "statSlot": null,
+            "icon": "./new_500001136.png",
+            "sourceIcon": "/images/hexaskill/jms/500001136.png"
+          },
+          {
+            "order": 54,
+            "skill": "ソル・ヘカテ",
+            "targetLevel": 9,
+            "statSlot": null,
+            "icon": "./new_icon.webp",
+            "sourceIcon": "/images/job/sol-hecate/icon.webp"
+          },
+          {
+            "order": 55,
+            "skill": "チェーンコマンド",
+            "targetLevel": 24,
+            "statSlot": null,
+            "icon": "./new_400021171.png",
+            "sourceIcon": "/images/hexaskill/jms/400021171.png"
+          },
+          {
+            "order": 56,
+            "skill": "オーバーロード：エターナルゲイズ",
+            "targetLevel": 19,
+            "statSlot": null,
+            "icon": "./new_192141500.png",
+            "sourceIcon": "/images/hexaskill/jms/192141500.png"
+          },
+          {
+            "order": 57,
+            "skill": "チェーンコマンド",
+            "targetLevel": 30,
+            "statSlot": null,
+            "icon": "./new_400021171.png",
+            "sourceIcon": "/images/hexaskill/jms/400021171.png"
+          },
+          {
+            "order": 58,
+            "skill": "インペル",
+            "targetLevel": 30,
+            "statSlot": null,
+            "icon": "./new_192141015.png",
+            "sourceIcon": "/images/hexaskill/jms/192141015.png"
+          },
+          {
+            "order": 59,
+            "skill": "アブソリュートレイン",
+            "targetLevel": 18,
+            "statSlot": null,
+            "icon": "./new_192141502.png",
+            "sourceIcon": "/images/hexaskill/jms/192141502.png"
+          },
+          {
+            "order": 60,
+            "skill": "ソル・ヘカテ",
+            "targetLevel": 18,
+            "statSlot": null,
+            "icon": "./new_icon.webp",
+            "sourceIcon": "/images/job/sol-hecate/icon.webp"
+          },
+          {
+            "order": 61,
+            "skill": "オーバーロード：テンプラーオンスロート",
+            "targetLevel": 10,
+            "statSlot": null,
+            "icon": "./new_400021168.png",
+            "sourceIcon": "/images/hexaskill/jms/400021168.png"
+          },
+          {
+            "order": 62,
+            "skill": "アブソリュートレイン",
+            "targetLevel": 19,
+            "statSlot": null,
+            "icon": "./new_192141502.png",
+            "sourceIcon": "/images/hexaskill/jms/192141502.png"
+          },
+          {
+            "order": 63,
+            "skill": "ソル・ヘカテ",
+            "targetLevel": 19,
+            "statSlot": null,
+            "icon": "./new_icon.webp",
+            "sourceIcon": "/images/job/sol-hecate/icon.webp"
+          },
+          {
+            "order": 64,
+            "skill": "ソル・ヘカテ",
+            "targetLevel": 30,
+            "statSlot": null,
+            "icon": "./new_icon.webp",
+            "sourceIcon": "/images/job/sol-hecate/icon.webp"
+          },
+          {
+            "order": 65,
+            "skill": "インヴォーク/オーバーロード：アズラス",
+            "targetLevel": 10,
+            "statSlot": null,
+            "icon": "./new_400021170.png",
+            "sourceIcon": "/images/hexaskill/jms/400021170.png"
+          },
+          {
+            "order": 66,
+            "skill": "オーバーロード：エターナルゲイズ",
+            "targetLevel": 25,
+            "statSlot": null,
+            "icon": "./new_192141500.png",
+            "sourceIcon": "/images/hexaskill/jms/192141500.png"
+          },
+          {
+            "order": 67,
+            "skill": "オーバーロード：バルガルトライデント",
+            "targetLevel": 10,
+            "statSlot": null,
+            "icon": "./new_400021169.png",
+            "sourceIcon": "/images/hexaskill/jms/400021169.png"
+          },
+          {
+            "order": 68,
+            "skill": "アブソリュートレイン",
+            "targetLevel": 28,
+            "statSlot": null,
+            "icon": "./new_192141502.png",
+            "sourceIcon": "/images/hexaskill/jms/192141502.png"
+          },
+          {
+            "order": 69,
+            "skill": "オーバーロード：テンプラーオンスロート",
+            "targetLevel": 20,
+            "statSlot": null,
+            "icon": "./new_400021168.png",
+            "sourceIcon": "/images/hexaskill/jms/400021168.png"
+          },
+          {
+            "order": 70,
+            "skill": "アブソリュートレイン",
+            "targetLevel": 29,
+            "statSlot": null,
+            "icon": "./new_192141502.png",
+            "sourceIcon": "/images/hexaskill/jms/192141502.png"
+          },
+          {
+            "order": 71,
+            "skill": "オーバーロード：エターナルゲイズ",
+            "targetLevel": 30,
+            "statSlot": null,
+            "icon": "./new_192141500.png",
+            "sourceIcon": "/images/hexaskill/jms/192141500.png"
+          },
+          {
+            "order": 72,
+            "skill": "オーバーロード：テンプラーオンスロート",
+            "targetLevel": 30,
+            "statSlot": null,
+            "icon": "./new_400021168.png",
+            "sourceIcon": "/images/hexaskill/jms/400021168.png"
+          },
+          {
+            "order": 73,
+            "skill": "プライマルフューリーⅥ",
+            "targetLevel": 9,
+            "statSlot": null,
+            "icon": "./new_500001136.png",
+            "sourceIcon": "/images/hexaskill/jms/500001136.png"
+          },
+          {
+            "order": 74,
+            "skill": "インヴォーク/オーバーロード：アズラス",
+            "targetLevel": 20,
+            "statSlot": null,
+            "icon": "./new_400021170.png",
+            "sourceIcon": "/images/hexaskill/jms/400021170.png"
+          },
+          {
+            "order": 75,
+            "skill": "インヴォーク/オーバーロード：アズラス",
+            "targetLevel": 30,
+            "statSlot": null,
+            "icon": "./new_400021170.png",
+            "sourceIcon": "/images/hexaskill/jms/400021170.png"
+          },
+          {
+            "order": 76,
+            "skill": "オーバーロード：バルガルトライデント",
+            "targetLevel": 20,
+            "statSlot": null,
+            "icon": "./new_400021169.png",
+            "sourceIcon": "/images/hexaskill/jms/400021169.png"
+          },
+          {
+            "order": 77,
+            "skill": "オーバーロード：バルガルトライデント",
+            "targetLevel": 30,
+            "statSlot": null,
+            "icon": "./new_400021169.png",
+            "sourceIcon": "/images/hexaskill/jms/400021169.png"
+          },
+          {
+            "order": 78,
+            "skill": "プライマルフューリーⅥ",
+            "targetLevel": 18,
+            "statSlot": null,
+            "icon": "./new_500001136.png",
+            "sourceIcon": "/images/hexaskill/jms/500001136.png"
+          },
+          {
+            "order": 79,
+            "skill": "プライマルフューリーⅥ",
+            "targetLevel": 19,
+            "statSlot": null,
+            "icon": "./new_500001136.png",
+            "sourceIcon": "/images/hexaskill/jms/500001136.png"
+          },
+          {
+            "order": 80,
+            "skill": "プライマルフューリーⅥ",
+            "targetLevel": 28,
+            "statSlot": null,
+            "icon": "./new_500001136.png",
+            "sourceIcon": "/images/hexaskill/jms/500001136.png"
+          },
+          {
+            "order": 81,
+            "skill": "プライマルフューリーⅥ",
+            "targetLevel": 29,
+            "statSlot": null,
+            "icon": "./new_500001136.png",
+            "sourceIcon": "/images/hexaskill/jms/500001136.png"
+          },
+          {
+            "order": 82,
+            "skill": "アブソリュートレイン",
+            "targetLevel": 30,
+            "statSlot": null,
+            "icon": "./new_192141502.png",
+            "sourceIcon": "/images/hexaskill/jms/192141502.png"
+          },
+          {
+            "order": 83,
+            "skill": "プライマルフューリーⅥ",
+            "targetLevel": 30,
+            "statSlot": null,
+            "icon": "./new_500001136.png",
+            "sourceIcon": "/images/hexaskill/jms/500001136.png"
+          }
+        ],
+        "sole_false": [
+          {
+            "order": 1,
+            "skill": "インプリント",
+            "targetLevel": 1,
+            "statSlot": null,
+            "icon": "./new_192140000.png",
+            "sourceIcon": "/images/hexaskill/jms/192140000.png"
+          },
+          {
+            "order": 2,
+            "skill": "インペル",
+            "targetLevel": 1,
+            "statSlot": null,
+            "icon": "./new_192141015.png",
+            "sourceIcon": "/images/hexaskill/jms/192141015.png"
+          },
+          {
+            "order": 3,
+            "skill": "インヴォーク：テンプラー",
+            "targetLevel": 1,
+            "statSlot": null,
+            "icon": "./new_192140011.png",
+            "sourceIcon": "/images/hexaskill/jms/192140011.png"
+          },
+          {
+            "order": 4,
+            "skill": "インヴォーク：バルガル",
+            "targetLevel": 1,
+            "statSlot": null,
+            "icon": "./new_192141005.png",
+            "sourceIcon": "/images/hexaskill/jms/192141005.png"
+          },
+          {
+            "order": 5,
+            "skill": "インヴォーク：テンプラー",
+            "targetLevel": 2,
+            "statSlot": null,
+            "icon": "./new_192140011.png",
+            "sourceIcon": "/images/hexaskill/jms/192140011.png"
+          },
+          {
+            "order": 6,
+            "skill": "インプリント",
+            "targetLevel": 2,
+            "statSlot": null,
+            "icon": "./new_192140000.png",
+            "sourceIcon": "/images/hexaskill/jms/192140000.png"
+          },
+          {
+            "order": 7,
+            "skill": "インヴォーク：テンプラー",
+            "targetLevel": 3,
+            "statSlot": null,
+            "icon": "./new_192140011.png",
+            "sourceIcon": "/images/hexaskill/jms/192140011.png"
+          },
+          {
+            "order": 8,
+            "skill": "インヴォーク：バルガル",
+            "targetLevel": 2,
+            "statSlot": null,
+            "icon": "./new_192141005.png",
+            "sourceIcon": "/images/hexaskill/jms/192141005.png"
+          },
+          {
+            "order": 9,
+            "skill": "インヴォーク：テンプラー",
+            "targetLevel": 4,
+            "statSlot": null,
+            "icon": "./new_192140011.png",
+            "sourceIcon": "/images/hexaskill/jms/192140011.png"
+          },
+          {
+            "order": 10,
+            "skill": "インプリント",
+            "targetLevel": 3,
+            "statSlot": null,
+            "icon": "./new_192140000.png",
+            "sourceIcon": "/images/hexaskill/jms/192140000.png"
+          },
+          {
+            "order": 11,
+            "skill": "インヴォーク：テンプラー",
+            "targetLevel": 5,
+            "statSlot": null,
+            "icon": "./new_192140011.png",
+            "sourceIcon": "/images/hexaskill/jms/192140011.png"
+          },
+          {
+            "order": 12,
+            "skill": "インプリント",
+            "targetLevel": 4,
+            "statSlot": null,
+            "icon": "./new_192140000.png",
+            "sourceIcon": "/images/hexaskill/jms/192140000.png"
+          },
+          {
+            "order": 13,
+            "skill": "インヴォーク：バルガル",
+            "targetLevel": 3,
+            "statSlot": null,
+            "icon": "./new_192141005.png",
+            "sourceIcon": "/images/hexaskill/jms/192141005.png"
+          },
+          {
+            "order": 14,
+            "skill": "インヴォーク：テンプラー",
+            "targetLevel": 6,
+            "statSlot": null,
+            "icon": "./new_192140011.png",
+            "sourceIcon": "/images/hexaskill/jms/192140011.png"
+          },
+          {
+            "order": 15,
+            "skill": "インヴォーク：バルガル",
+            "targetLevel": 4,
+            "statSlot": null,
+            "icon": "./new_192141005.png",
+            "sourceIcon": "/images/hexaskill/jms/192141005.png"
+          },
+          {
+            "order": 16,
+            "skill": "ソル・ヘカテ",
+            "targetLevel": 1,
+            "statSlot": null,
+            "icon": "./new_icon.webp",
+            "sourceIcon": "/images/job/sol-hecate/icon.webp"
+          },
+          {
+            "order": 17,
+            "skill": "インプリント",
+            "targetLevel": 5,
+            "statSlot": null,
+            "icon": "./new_192140000.png",
+            "sourceIcon": "/images/hexaskill/jms/192140000.png"
+          },
+          {
+            "order": 18,
+            "skill": "インヴォーク：テンプラー",
+            "targetLevel": 7,
+            "statSlot": null,
+            "icon": "./new_192140011.png",
+            "sourceIcon": "/images/hexaskill/jms/192140011.png"
+          },
+          {
+            "order": 19,
+            "skill": "インプリント",
+            "targetLevel": 6,
+            "statSlot": null,
+            "icon": "./new_192140000.png",
+            "sourceIcon": "/images/hexaskill/jms/192140000.png"
+          },
+          {
+            "order": 20,
+            "skill": "インヴォーク：テンプラー",
+            "targetLevel": 8,
+            "statSlot": null,
+            "icon": "./new_192140011.png",
+            "sourceIcon": "/images/hexaskill/jms/192140011.png"
+          },
+          {
+            "order": 21,
+            "skill": "チェーンコマンド",
+            "targetLevel": 1,
+            "statSlot": null,
+            "icon": "./new_400021171.png",
+            "sourceIcon": "/images/hexaskill/jms/400021171.png"
+          },
+          {
+            "order": 22,
+            "skill": "インヴォーク：バルガル",
+            "targetLevel": 5,
+            "statSlot": null,
+            "icon": "./new_192141005.png",
+            "sourceIcon": "/images/hexaskill/jms/192141005.png"
+          },
+          {
+            "order": 23,
+            "skill": "インペル",
+            "targetLevel": 2,
+            "statSlot": null,
+            "icon": "./new_192141015.png",
+            "sourceIcon": "/images/hexaskill/jms/192141015.png"
+          },
+          {
+            "order": 24,
+            "skill": "インヴォーク：バルガル",
+            "targetLevel": 6,
+            "statSlot": null,
+            "icon": "./new_192141005.png",
+            "sourceIcon": "/images/hexaskill/jms/192141005.png"
+          },
+          {
+            "order": 25,
+            "skill": "インプリント",
+            "targetLevel": 7,
+            "statSlot": null,
+            "icon": "./new_192140000.png",
+            "sourceIcon": "/images/hexaskill/jms/192140000.png"
+          },
+          {
+            "order": 26,
+            "skill": "インヴォーク：テンプラー",
+            "targetLevel": 9,
+            "statSlot": null,
+            "icon": "./new_192140011.png",
+            "sourceIcon": "/images/hexaskill/jms/192140011.png"
+          },
+          {
+            "order": 27,
+            "skill": "インプリント",
+            "targetLevel": 8,
+            "statSlot": null,
+            "icon": "./new_192140000.png",
+            "sourceIcon": "/images/hexaskill/jms/192140000.png"
+          },
+          {
+            "order": 28,
+            "skill": "インペル",
+            "targetLevel": 3,
+            "statSlot": null,
+            "icon": "./new_192141015.png",
+            "sourceIcon": "/images/hexaskill/jms/192141015.png"
+          },
+          {
+            "order": 29,
+            "skill": "インヴォーク：バルガル",
+            "targetLevel": 7,
+            "statSlot": null,
+            "icon": "./new_192141005.png",
+            "sourceIcon": "/images/hexaskill/jms/192141005.png"
+          },
+          {
+            "order": 30,
+            "skill": "インプリント",
+            "targetLevel": 9,
+            "statSlot": null,
+            "icon": "./new_192140000.png",
+            "sourceIcon": "/images/hexaskill/jms/192140000.png"
+          },
+          {
+            "order": 31,
+            "skill": "インヴォーク：バルガル",
+            "targetLevel": 8,
+            "statSlot": null,
+            "icon": "./new_192141005.png",
+            "sourceIcon": "/images/hexaskill/jms/192141005.png"
+          },
+          {
+            "order": 32,
+            "skill": "インペル",
+            "targetLevel": 4,
+            "statSlot": null,
+            "icon": "./new_192141015.png",
+            "sourceIcon": "/images/hexaskill/jms/192141015.png"
+          },
+          {
+            "order": 33,
+            "skill": "インヴォーク：バルガル",
+            "targetLevel": 9,
+            "statSlot": null,
+            "icon": "./new_192141005.png",
+            "sourceIcon": "/images/hexaskill/jms/192141005.png"
+          },
+          {
+            "order": 34,
+            "skill": "プライマルフューリーⅥ",
+            "targetLevel": 1,
+            "statSlot": null,
+            "icon": "./new_500001136.png",
+            "sourceIcon": "/images/hexaskill/jms/500001136.png"
+          },
+          {
+            "order": 35,
+            "skill": "インペル",
+            "targetLevel": 5,
+            "statSlot": null,
+            "icon": "./new_192141015.png",
+            "sourceIcon": "/images/hexaskill/jms/192141015.png"
+          },
+          {
+            "order": 36,
+            "skill": "インペル",
+            "targetLevel": 6,
+            "statSlot": null,
+            "icon": "./new_192141015.png",
+            "sourceIcon": "/images/hexaskill/jms/192141015.png"
+          },
+          {
+            "order": 37,
+            "skill": "インペル",
+            "targetLevel": 7,
+            "statSlot": null,
+            "icon": "./new_192141015.png",
+            "sourceIcon": "/images/hexaskill/jms/192141015.png"
+          },
+          {
+            "order": 38,
+            "skill": "インヴォーク：テンプラー",
+            "targetLevel": 14,
+            "statSlot": null,
+            "icon": "./new_192140011.png",
+            "sourceIcon": "/images/hexaskill/jms/192140011.png"
+          },
+          {
+            "order": 39,
+            "skill": "インヴォーク：テンプラー",
+            "targetLevel": 15,
+            "statSlot": null,
+            "icon": "./new_192140011.png",
+            "sourceIcon": "/images/hexaskill/jms/192140011.png"
+          },
+          {
+            "order": 40,
+            "skill": "インペル",
+            "targetLevel": 8,
+            "statSlot": null,
+            "icon": "./new_192141015.png",
+            "sourceIcon": "/images/hexaskill/jms/192141015.png"
+          },
+          {
+            "order": 41,
+            "skill": "インヴォーク：テンプラー",
+            "targetLevel": 16,
+            "statSlot": null,
+            "icon": "./new_192140011.png",
+            "sourceIcon": "/images/hexaskill/jms/192140011.png"
+          },
+          {
+            "order": 42,
+            "skill": "インペル",
+            "targetLevel": 9,
+            "statSlot": null,
+            "icon": "./new_192141015.png",
+            "sourceIcon": "/images/hexaskill/jms/192141015.png"
+          },
+          {
+            "order": 43,
+            "skill": "インプリント",
+            "targetLevel": 14,
+            "statSlot": null,
+            "icon": "./new_192140000.png",
+            "sourceIcon": "/images/hexaskill/jms/192140000.png"
+          },
+          {
+            "order": 44,
+            "skill": "インヴォーク：テンプラー",
+            "targetLevel": 17,
+            "statSlot": null,
+            "icon": "./new_192140011.png",
+            "sourceIcon": "/images/hexaskill/jms/192140011.png"
+          },
+          {
+            "order": 45,
+            "skill": "インプリント",
+            "targetLevel": 15,
+            "statSlot": null,
+            "icon": "./new_192140000.png",
+            "sourceIcon": "/images/hexaskill/jms/192140000.png"
+          },
+          {
+            "order": 46,
+            "skill": "インヴォーク：テンプラー",
+            "targetLevel": 18,
+            "statSlot": null,
+            "icon": "./new_192140011.png",
+            "sourceIcon": "/images/hexaskill/jms/192140011.png"
+          },
+          {
+            "order": 47,
+            "skill": "インヴォーク：バルガル",
+            "targetLevel": 14,
+            "statSlot": null,
+            "icon": "./new_192141005.png",
+            "sourceIcon": "/images/hexaskill/jms/192141005.png"
+          },
+          {
+            "order": 48,
+            "skill": "アブソリュートレイン",
+            "targetLevel": 1,
+            "statSlot": null,
+            "icon": "./new_192141502.png",
+            "sourceIcon": "/images/hexaskill/jms/192141502.png"
+          },
+          {
+            "order": 49,
+            "skill": "インプリント",
+            "targetLevel": 16,
+            "statSlot": null,
+            "icon": "./new_192140000.png",
+            "sourceIcon": "/images/hexaskill/jms/192140000.png"
+          },
+          {
+            "order": 50,
+            "skill": "インヴォーク：バルガル",
+            "targetLevel": 15,
+            "statSlot": null,
+            "icon": "./new_192141005.png",
+            "sourceIcon": "/images/hexaskill/jms/192141005.png"
+          },
+          {
+            "order": 51,
+            "skill": "インヴォーク：テンプラー",
+            "targetLevel": 19,
+            "statSlot": null,
+            "icon": "./new_192140011.png",
+            "sourceIcon": "/images/hexaskill/jms/192140011.png"
+          },
+          {
+            "order": 52,
+            "skill": "インプリント",
+            "targetLevel": 17,
+            "statSlot": null,
+            "icon": "./new_192140000.png",
+            "sourceIcon": "/images/hexaskill/jms/192140000.png"
+          },
+          {
+            "order": 53,
+            "skill": "オーバーロード：テンプラーオンスロート",
+            "targetLevel": 1,
+            "statSlot": null,
+            "icon": "./new_400021168.png",
+            "sourceIcon": "/images/hexaskill/jms/400021168.png"
+          },
+          {
+            "order": 54,
+            "skill": "インヴォーク：バルガル",
+            "targetLevel": 16,
+            "statSlot": null,
+            "icon": "./new_192141005.png",
+            "sourceIcon": "/images/hexaskill/jms/192141005.png"
+          },
+          {
+            "order": 55,
+            "skill": "インプリント",
+            "targetLevel": 18,
+            "statSlot": null,
+            "icon": "./new_192140000.png",
+            "sourceIcon": "/images/hexaskill/jms/192140000.png"
+          },
+          {
+            "order": 56,
+            "skill": "インヴォーク：バルガル",
+            "targetLevel": 17,
+            "statSlot": null,
+            "icon": "./new_192141005.png",
+            "sourceIcon": "/images/hexaskill/jms/192141005.png"
+          },
+          {
+            "order": 57,
+            "skill": "インヴォーク/オーバーロード：アズラス",
+            "targetLevel": 1,
+            "statSlot": null,
+            "icon": "./new_400021170.png",
+            "sourceIcon": "/images/hexaskill/jms/400021170.png"
+          },
+          {
+            "order": 58,
+            "skill": "インプリント",
+            "targetLevel": 19,
+            "statSlot": null,
+            "icon": "./new_192140000.png",
+            "sourceIcon": "/images/hexaskill/jms/192140000.png"
+          },
+          {
+            "order": 59,
+            "skill": "インヴォーク：バルガル",
+            "targetLevel": 18,
+            "statSlot": null,
+            "icon": "./new_192141005.png",
+            "sourceIcon": "/images/hexaskill/jms/192141005.png"
+          },
+          {
+            "order": 60,
+            "skill": "オーバーロード：バルガルトライデント",
+            "targetLevel": 1,
+            "statSlot": null,
+            "icon": "./new_400021169.png",
+            "sourceIcon": "/images/hexaskill/jms/400021169.png"
+          },
+          {
+            "order": 61,
+            "skill": "インヴォーク：バルガル",
+            "targetLevel": 19,
+            "statSlot": null,
+            "icon": "./new_192141005.png",
+            "sourceIcon": "/images/hexaskill/jms/192141005.png"
+          },
+          {
+            "order": 62,
+            "skill": "インヴォーク：テンプラー",
+            "targetLevel": 25,
+            "statSlot": null,
+            "icon": "./new_192140011.png",
+            "sourceIcon": "/images/hexaskill/jms/192140011.png"
+          },
+          {
+            "order": 63,
+            "skill": "インヴォーク：テンプラー",
+            "targetLevel": 26,
+            "statSlot": null,
+            "icon": "./new_192140011.png",
+            "sourceIcon": "/images/hexaskill/jms/192140011.png"
+          },
+          {
+            "order": 64,
+            "skill": "オーバーロード：エターナルゲイズ",
+            "targetLevel": 2,
+            "statSlot": null,
+            "icon": "./new_192141500.png",
+            "sourceIcon": "/images/hexaskill/jms/192141500.png"
+          },
+          {
+            "order": 65,
+            "skill": "インヴォーク：テンプラー",
+            "targetLevel": 27,
+            "statSlot": null,
+            "icon": "./new_192140011.png",
+            "sourceIcon": "/images/hexaskill/jms/192140011.png"
+          },
+          {
+            "order": 66,
+            "skill": "インペル",
+            "targetLevel": 14,
+            "statSlot": null,
+            "icon": "./new_192141015.png",
+            "sourceIcon": "/images/hexaskill/jms/192141015.png"
+          },
+          {
+            "order": 67,
+            "skill": "インペル",
+            "targetLevel": 15,
+            "statSlot": null,
+            "icon": "./new_192141015.png",
+            "sourceIcon": "/images/hexaskill/jms/192141015.png"
+          },
+          {
+            "order": 68,
+            "skill": "インヴォーク：テンプラー",
+            "targetLevel": 29,
+            "statSlot": null,
+            "icon": "./new_192140011.png",
+            "sourceIcon": "/images/hexaskill/jms/192140011.png"
+          },
+          {
+            "order": 69,
+            "skill": "チェーンコマンド",
+            "targetLevel": 6,
+            "statSlot": null,
+            "icon": "./new_400021171.png",
+            "sourceIcon": "/images/hexaskill/jms/400021171.png"
+          },
+          {
+            "order": 70,
+            "skill": "インプリント",
+            "targetLevel": 25,
+            "statSlot": null,
+            "icon": "./new_192140000.png",
+            "sourceIcon": "/images/hexaskill/jms/192140000.png"
+          },
+          {
+            "order": 71,
+            "skill": "インプリント",
+            "targetLevel": 26,
+            "statSlot": null,
+            "icon": "./new_192140000.png",
+            "sourceIcon": "/images/hexaskill/jms/192140000.png"
+          },
+          {
+            "order": 72,
+            "skill": "インペル",
+            "targetLevel": 16,
+            "statSlot": null,
+            "icon": "./new_192141015.png",
+            "sourceIcon": "/images/hexaskill/jms/192141015.png"
+          },
+          {
+            "order": 73,
+            "skill": "オーバーロード：エターナルゲイズ",
+            "targetLevel": 3,
+            "statSlot": null,
+            "icon": "./new_192141500.png",
+            "sourceIcon": "/images/hexaskill/jms/192141500.png"
+          },
+          {
+            "order": 74,
+            "skill": "ソル・ヘカテ",
+            "targetLevel": 2,
+            "statSlot": null,
+            "icon": "./new_icon.webp",
+            "sourceIcon": "/images/job/sol-hecate/icon.webp"
+          },
+          {
+            "order": 75,
+            "skill": "インプリント",
+            "targetLevel": 27,
+            "statSlot": null,
+            "icon": "./new_192140000.png",
+            "sourceIcon": "/images/hexaskill/jms/192140000.png"
+          },
+          {
+            "order": 76,
+            "skill": "アブソリュートレイン",
+            "targetLevel": 2,
+            "statSlot": null,
+            "icon": "./new_192141502.png",
+            "sourceIcon": "/images/hexaskill/jms/192141502.png"
+          },
+          {
+            "order": 77,
+            "skill": "インペル",
+            "targetLevel": 17,
+            "statSlot": null,
+            "icon": "./new_192141015.png",
+            "sourceIcon": "/images/hexaskill/jms/192141015.png"
+          },
+          {
+            "order": 78,
+            "skill": "インヴォーク：バルガル",
+            "targetLevel": 25,
+            "statSlot": null,
+            "icon": "./new_192141005.png",
+            "sourceIcon": "/images/hexaskill/jms/192141005.png"
+          },
+          {
+            "order": 79,
+            "skill": "インプリント",
+            "targetLevel": 29,
+            "statSlot": null,
+            "icon": "./new_192140000.png",
+            "sourceIcon": "/images/hexaskill/jms/192140000.png"
+          },
+          {
+            "order": 80,
+            "skill": "インヴォーク：バルガル",
+            "targetLevel": 26,
+            "statSlot": null,
+            "icon": "./new_192141005.png",
+            "sourceIcon": "/images/hexaskill/jms/192141005.png"
+          },
+          {
+            "order": 81,
+            "skill": "オーバーロード：エターナルゲイズ",
+            "targetLevel": 4,
+            "statSlot": null,
+            "icon": "./new_192141500.png",
+            "sourceIcon": "/images/hexaskill/jms/192141500.png"
+          },
+          {
+            "order": 82,
+            "skill": "インヴォーク：バルガル",
+            "targetLevel": 27,
+            "statSlot": null,
+            "icon": "./new_192141005.png",
+            "sourceIcon": "/images/hexaskill/jms/192141005.png"
+          },
+          {
+            "order": 83,
+            "skill": "インペル",
+            "targetLevel": 18,
+            "statSlot": null,
+            "icon": "./new_192141015.png",
+            "sourceIcon": "/images/hexaskill/jms/192141015.png"
+          },
+          {
+            "order": 84,
+            "skill": "ソル・ヘカテ",
+            "targetLevel": 3,
+            "statSlot": null,
+            "icon": "./new_icon.webp",
+            "sourceIcon": "/images/job/sol-hecate/icon.webp"
+          },
+          {
+            "order": 85,
+            "skill": "アブソリュートレイン",
+            "targetLevel": 3,
+            "statSlot": null,
+            "icon": "./new_192141502.png",
+            "sourceIcon": "/images/hexaskill/jms/192141502.png"
+          },
+          {
+            "order": 86,
+            "skill": "インヴォーク：バルガル",
+            "targetLevel": 29,
+            "statSlot": null,
+            "icon": "./new_192141005.png",
+            "sourceIcon": "/images/hexaskill/jms/192141005.png"
+          },
+          {
+            "order": 87,
+            "skill": "インペル",
+            "targetLevel": 19,
+            "statSlot": null,
+            "icon": "./new_192141015.png",
+            "sourceIcon": "/images/hexaskill/jms/192141015.png"
+          },
+          {
+            "order": 88,
+            "skill": "オーバーロード：エターナルゲイズ",
+            "targetLevel": 5,
+            "statSlot": null,
+            "icon": "./new_192141500.png",
+            "sourceIcon": "/images/hexaskill/jms/192141500.png"
+          },
+          {
+            "order": 89,
+            "skill": "ソル・ヘカテ",
+            "targetLevel": 4,
+            "statSlot": null,
+            "icon": "./new_icon.webp",
+            "sourceIcon": "/images/job/sol-hecate/icon.webp"
+          },
+          {
+            "order": 90,
+            "skill": "アブソリュートレイン",
+            "targetLevel": 4,
+            "statSlot": null,
+            "icon": "./new_192141502.png",
+            "sourceIcon": "/images/hexaskill/jms/192141502.png"
+          },
+          {
+            "order": 91,
+            "skill": "オーバーロード：エターナルゲイズ",
+            "targetLevel": 6,
+            "statSlot": null,
+            "icon": "./new_192141500.png",
+            "sourceIcon": "/images/hexaskill/jms/192141500.png"
+          },
+          {
+            "order": 92,
+            "skill": "ソル・ヘカテ",
+            "targetLevel": 5,
+            "statSlot": null,
+            "icon": "./new_icon.webp",
+            "sourceIcon": "/images/job/sol-hecate/icon.webp"
+          },
+          {
+            "order": 93,
+            "skill": "アブソリュートレイン",
+            "targetLevel": 5,
+            "statSlot": null,
+            "icon": "./new_192141502.png",
+            "sourceIcon": "/images/hexaskill/jms/192141502.png"
+          },
+          {
+            "order": 94,
+            "skill": "オーバーロード：エターナルゲイズ",
+            "targetLevel": 7,
+            "statSlot": null,
+            "icon": "./new_192141500.png",
+            "sourceIcon": "/images/hexaskill/jms/192141500.png"
+          },
+          {
+            "order": 95,
+            "skill": "インペル",
+            "targetLevel": 25,
+            "statSlot": null,
+            "icon": "./new_192141015.png",
+            "sourceIcon": "/images/hexaskill/jms/192141015.png"
+          },
+          {
+            "order": 96,
+            "skill": "ソル・ヘカテ",
+            "targetLevel": 6,
+            "statSlot": null,
+            "icon": "./new_icon.webp",
+            "sourceIcon": "/images/job/sol-hecate/icon.webp"
+          },
+          {
+            "order": 97,
+            "skill": "インペル",
+            "targetLevel": 26,
+            "statSlot": null,
+            "icon": "./new_192141015.png",
+            "sourceIcon": "/images/hexaskill/jms/192141015.png"
+          },
+          {
+            "order": 98,
+            "skill": "オーバーロード：エターナルゲイズ",
+            "targetLevel": 8,
+            "statSlot": null,
+            "icon": "./new_192141500.png",
+            "sourceIcon": "/images/hexaskill/jms/192141500.png"
+          },
+          {
+            "order": 99,
+            "skill": "アブソリュートレイン",
+            "targetLevel": 6,
+            "statSlot": null,
+            "icon": "./new_192141502.png",
+            "sourceIcon": "/images/hexaskill/jms/192141502.png"
+          },
+          {
+            "order": 100,
+            "skill": "インペル",
+            "targetLevel": 27,
+            "statSlot": null,
+            "icon": "./new_192141015.png",
+            "sourceIcon": "/images/hexaskill/jms/192141015.png"
+          },
+          {
+            "order": 101,
+            "skill": "チェーンコマンド",
+            "targetLevel": 12,
+            "statSlot": null,
+            "icon": "./new_400021171.png",
+            "sourceIcon": "/images/hexaskill/jms/400021171.png"
+          },
+          {
+            "order": 102,
+            "skill": "オーバーロード：エターナルゲイズ",
+            "targetLevel": 9,
+            "statSlot": null,
+            "icon": "./new_192141500.png",
+            "sourceIcon": "/images/hexaskill/jms/192141500.png"
+          },
+          {
+            "order": 103,
+            "skill": "ソル・ヘカテ",
+            "targetLevel": 7,
+            "statSlot": null,
+            "icon": "./new_icon.webp",
+            "sourceIcon": "/images/job/sol-hecate/icon.webp"
+          },
+          {
+            "order": 104,
+            "skill": "インペル",
+            "targetLevel": 29,
+            "statSlot": null,
+            "icon": "./new_192141015.png",
+            "sourceIcon": "/images/hexaskill/jms/192141015.png"
+          },
+          {
+            "order": 105,
+            "skill": "インヴォーク：テンプラー",
+            "targetLevel": 30,
+            "statSlot": null,
+            "icon": "./new_192140011.png",
+            "sourceIcon": "/images/hexaskill/jms/192140011.png"
+          },
+          {
+            "order": 106,
+            "skill": "アブソリュートレイン",
+            "targetLevel": 7,
+            "statSlot": null,
+            "icon": "./new_192141502.png",
+            "sourceIcon": "/images/hexaskill/jms/192141502.png"
+          },
+          {
+            "order": 107,
+            "skill": "ソル・ヘカテ",
+            "targetLevel": 8,
+            "statSlot": null,
+            "icon": "./new_icon.webp",
+            "sourceIcon": "/images/job/sol-hecate/icon.webp"
+          },
+          {
+            "order": 108,
+            "skill": "アブソリュートレイン",
+            "targetLevel": 8,
+            "statSlot": null,
+            "icon": "./new_192141502.png",
+            "sourceIcon": "/images/hexaskill/jms/192141502.png"
+          },
+          {
+            "order": 109,
+            "skill": "プライマルフューリーⅥ",
+            "targetLevel": 2,
+            "statSlot": null,
+            "icon": "./new_500001136.png",
+            "sourceIcon": "/images/hexaskill/jms/500001136.png"
+          },
+          {
+            "order": 110,
+            "skill": "オーバーロード：テンプラーオンスロート",
+            "targetLevel": 2,
+            "statSlot": null,
+            "icon": "./new_400021168.png",
+            "sourceIcon": "/images/hexaskill/jms/400021168.png"
+          },
+          {
+            "order": 111,
+            "skill": "ソル・ヘカテ",
+            "targetLevel": 9,
+            "statSlot": null,
+            "icon": "./new_icon.webp",
+            "sourceIcon": "/images/job/sol-hecate/icon.webp"
+          },
+          {
+            "order": 112,
+            "skill": "インプリント",
+            "targetLevel": 30,
+            "statSlot": null,
+            "icon": "./new_192140000.png",
+            "sourceIcon": "/images/hexaskill/jms/192140000.png"
+          },
+          {
+            "order": 113,
+            "skill": "アブソリュートレイン",
+            "targetLevel": 9,
+            "statSlot": null,
+            "icon": "./new_192141502.png",
+            "sourceIcon": "/images/hexaskill/jms/192141502.png"
+          },
+          {
+            "order": 114,
+            "skill": "インヴォーク/オーバーロード：アズラス",
+            "targetLevel": 2,
+            "statSlot": null,
+            "icon": "./new_400021170.png",
+            "sourceIcon": "/images/hexaskill/jms/400021170.png"
+          },
+          {
+            "order": 115,
+            "skill": "インヴォーク：バルガル",
+            "targetLevel": 30,
+            "statSlot": null,
+            "icon": "./new_192141005.png",
+            "sourceIcon": "/images/hexaskill/jms/192141005.png"
+          },
+          {
+            "order": 116,
+            "skill": "オーバーロード：テンプラーオンスロート",
+            "targetLevel": 3,
+            "statSlot": null,
+            "icon": "./new_400021168.png",
+            "sourceIcon": "/images/hexaskill/jms/400021168.png"
+          },
+          {
+            "order": 117,
+            "skill": "プライマルフューリーⅥ",
+            "targetLevel": 3,
+            "statSlot": null,
+            "icon": "./new_500001136.png",
+            "sourceIcon": "/images/hexaskill/jms/500001136.png"
+          },
+          {
+            "order": 118,
+            "skill": "オーバーロード：バルガルトライデント",
+            "targetLevel": 2,
+            "statSlot": null,
+            "icon": "./new_400021169.png",
+            "sourceIcon": "/images/hexaskill/jms/400021169.png"
+          },
+          {
+            "order": 119,
+            "skill": "オーバーロード：テンプラーオンスロート",
+            "targetLevel": 4,
+            "statSlot": null,
+            "icon": "./new_400021168.png",
+            "sourceIcon": "/images/hexaskill/jms/400021168.png"
+          },
+          {
+            "order": 120,
+            "skill": "インヴォーク/オーバーロード：アズラス",
+            "targetLevel": 3,
+            "statSlot": null,
+            "icon": "./new_400021170.png",
+            "sourceIcon": "/images/hexaskill/jms/400021170.png"
+          },
+          {
+            "order": 121,
+            "skill": "プライマルフューリーⅥ",
+            "targetLevel": 4,
+            "statSlot": null,
+            "icon": "./new_500001136.png",
+            "sourceIcon": "/images/hexaskill/jms/500001136.png"
+          },
+          {
+            "order": 122,
+            "skill": "オーバーロード：テンプラーオンスロート",
+            "targetLevel": 10,
+            "statSlot": null,
+            "icon": "./new_400021168.png",
+            "sourceIcon": "/images/hexaskill/jms/400021168.png"
+          },
+          {
+            "order": 123,
+            "skill": "オーバーロード：バルガルトライデント",
+            "targetLevel": 3,
+            "statSlot": null,
+            "icon": "./new_400021169.png",
+            "sourceIcon": "/images/hexaskill/jms/400021169.png"
+          },
+          {
+            "order": 124,
+            "skill": "インヴォーク/オーバーロード：アズラス",
+            "targetLevel": 4,
+            "statSlot": null,
+            "icon": "./new_400021170.png",
+            "sourceIcon": "/images/hexaskill/jms/400021170.png"
+          },
+          {
+            "order": 125,
+            "skill": "チェーンコマンド",
+            "targetLevel": 18,
+            "statSlot": null,
+            "icon": "./new_400021171.png",
+            "sourceIcon": "/images/hexaskill/jms/400021171.png"
+          },
+          {
+            "order": 126,
+            "skill": "オーバーロード：エターナルゲイズ",
+            "targetLevel": 13,
+            "statSlot": null,
+            "icon": "./new_192141500.png",
+            "sourceIcon": "/images/hexaskill/jms/192141500.png"
+          },
+          {
+            "order": 127,
+            "skill": "オーバーロード：エターナルゲイズ",
+            "targetLevel": 14,
+            "statSlot": null,
+            "icon": "./new_192141500.png",
+            "sourceIcon": "/images/hexaskill/jms/192141500.png"
+          },
+          {
+            "order": 128,
+            "skill": "インヴォーク/オーバーロード：アズラス",
+            "targetLevel": 10,
+            "statSlot": null,
+            "icon": "./new_400021170.png",
+            "sourceIcon": "/images/hexaskill/jms/400021170.png"
+          },
+          {
+            "order": 129,
+            "skill": "オーバーロード：バルガルトライデント",
+            "targetLevel": 4,
+            "statSlot": null,
+            "icon": "./new_400021169.png",
+            "sourceIcon": "/images/hexaskill/jms/400021169.png"
+          },
+          {
+            "order": 130,
+            "skill": "オーバーロード：エターナルゲイズ",
+            "targetLevel": 15,
+            "statSlot": null,
+            "icon": "./new_192141500.png",
+            "sourceIcon": "/images/hexaskill/jms/192141500.png"
+          },
+          {
+            "order": 131,
+            "skill": "プライマルフューリーⅥ",
+            "targetLevel": 5,
+            "statSlot": null,
+            "icon": "./new_500001136.png",
+            "sourceIcon": "/images/hexaskill/jms/500001136.png"
+          },
+          {
+            "order": 132,
+            "skill": "オーバーロード：バルガルトライデント",
+            "targetLevel": 10,
+            "statSlot": null,
+            "icon": "./new_400021169.png",
+            "sourceIcon": "/images/hexaskill/jms/400021169.png"
+          },
+          {
+            "order": 133,
+            "skill": "オーバーロード：エターナルゲイズ",
+            "targetLevel": 16,
+            "statSlot": null,
+            "icon": "./new_192141500.png",
+            "sourceIcon": "/images/hexaskill/jms/192141500.png"
+          },
+          {
+            "order": 134,
+            "skill": "プライマルフューリーⅥ",
+            "targetLevel": 6,
+            "statSlot": null,
+            "icon": "./new_500001136.png",
+            "sourceIcon": "/images/hexaskill/jms/500001136.png"
+          },
+          {
+            "order": 135,
+            "skill": "ソル・ヘカテ",
+            "targetLevel": 15,
+            "statSlot": null,
+            "icon": "./new_icon.webp",
+            "sourceIcon": "/images/job/sol-hecate/icon.webp"
+          },
+          {
+            "order": 136,
+            "skill": "インペル",
+            "targetLevel": 30,
+            "statSlot": null,
+            "icon": "./new_192141015.png",
+            "sourceIcon": "/images/hexaskill/jms/192141015.png"
+          },
+          {
+            "order": 137,
+            "skill": "オーバーロード：エターナルゲイズ",
+            "targetLevel": 17,
+            "statSlot": null,
+            "icon": "./new_192141500.png",
+            "sourceIcon": "/images/hexaskill/jms/192141500.png"
+          },
+          {
+            "order": 138,
+            "skill": "チェーンコマンド",
+            "targetLevel": 24,
+            "statSlot": null,
+            "icon": "./new_400021171.png",
+            "sourceIcon": "/images/hexaskill/jms/400021171.png"
+          },
+          {
+            "order": 139,
+            "skill": "アブソリュートレイン",
+            "targetLevel": 14,
+            "statSlot": null,
+            "icon": "./new_192141502.png",
+            "sourceIcon": "/images/hexaskill/jms/192141502.png"
+          },
+          {
+            "order": 140,
+            "skill": "アブソリュートレイン",
+            "targetLevel": 15,
+            "statSlot": null,
+            "icon": "./new_192141502.png",
+            "sourceIcon": "/images/hexaskill/jms/192141502.png"
+          },
+          {
+            "order": 141,
+            "skill": "オーバーロード：エターナルゲイズ",
+            "targetLevel": 18,
+            "statSlot": null,
+            "icon": "./new_192141500.png",
+            "sourceIcon": "/images/hexaskill/jms/192141500.png"
+          },
+          {
+            "order": 142,
+            "skill": "プライマルフューリーⅥ",
+            "targetLevel": 7,
+            "statSlot": null,
+            "icon": "./new_500001136.png",
+            "sourceIcon": "/images/hexaskill/jms/500001136.png"
+          },
+          {
+            "order": 143,
+            "skill": "チェーンコマンド",
+            "targetLevel": 30,
+            "statSlot": null,
+            "icon": "./new_400021171.png",
+            "sourceIcon": "/images/hexaskill/jms/400021171.png"
+          },
+          {
+            "order": 144,
+            "skill": "アブソリュートレイン",
+            "targetLevel": 16,
+            "statSlot": null,
+            "icon": "./new_192141502.png",
+            "sourceIcon": "/images/hexaskill/jms/192141502.png"
+          },
+          {
+            "order": 145,
+            "skill": "プライマルフューリーⅥ",
+            "targetLevel": 8,
+            "statSlot": null,
+            "icon": "./new_500001136.png",
+            "sourceIcon": "/images/hexaskill/jms/500001136.png"
+          },
+          {
+            "order": 146,
+            "skill": "ソル・ヘカテ",
+            "targetLevel": 16,
+            "statSlot": null,
+            "icon": "./new_icon.webp",
+            "sourceIcon": "/images/job/sol-hecate/icon.webp"
+          },
+          {
+            "order": 147,
+            "skill": "アブソリュートレイン",
+            "targetLevel": 17,
+            "statSlot": null,
+            "icon": "./new_192141502.png",
+            "sourceIcon": "/images/hexaskill/jms/192141502.png"
+          },
+          {
+            "order": 148,
+            "skill": "ソル・ヘカテ",
+            "targetLevel": 17,
+            "statSlot": null,
+            "icon": "./new_icon.webp",
+            "sourceIcon": "/images/job/sol-hecate/icon.webp"
+          },
+          {
+            "order": 149,
+            "skill": "ソル・ヘカテ",
+            "targetLevel": 30,
+            "statSlot": null,
+            "icon": "./new_icon.webp",
+            "sourceIcon": "/images/job/sol-hecate/icon.webp"
+          },
+          {
+            "order": 150,
+            "skill": "プライマルフューリーⅥ",
+            "targetLevel": 9,
+            "statSlot": null,
+            "icon": "./new_500001136.png",
+            "sourceIcon": "/images/hexaskill/jms/500001136.png"
+          },
+          {
+            "order": 151,
+            "skill": "アブソリュートレイン",
+            "targetLevel": 18,
+            "statSlot": null,
+            "icon": "./new_192141502.png",
+            "sourceIcon": "/images/hexaskill/jms/192141502.png"
+          },
+          {
+            "order": 152,
+            "skill": "オーバーロード：テンプラーオンスロート",
+            "targetLevel": 11,
+            "statSlot": null,
+            "icon": "./new_400021168.png",
+            "sourceIcon": "/images/hexaskill/jms/400021168.png"
+          },
+          {
+            "order": 153,
+            "skill": "アブソリュートレイン",
+            "targetLevel": 19,
+            "statSlot": null,
+            "icon": "./new_192141502.png",
+            "sourceIcon": "/images/hexaskill/jms/192141502.png"
+          },
+          {
+            "order": 154,
+            "skill": "インヴォーク/オーバーロード：アズラス",
+            "targetLevel": 11,
+            "statSlot": null,
+            "icon": "./new_400021170.png",
+            "sourceIcon": "/images/hexaskill/jms/400021170.png"
+          },
+          {
+            "order": 155,
+            "skill": "オーバーロード：テンプラーオンスロート",
+            "targetLevel": 12,
+            "statSlot": null,
+            "icon": "./new_400021168.png",
+            "sourceIcon": "/images/hexaskill/jms/400021168.png"
+          },
+          {
+            "order": 156,
+            "skill": "オーバーロード：バルガルトライデント",
+            "targetLevel": 11,
+            "statSlot": null,
+            "icon": "./new_400021169.png",
+            "sourceIcon": "/images/hexaskill/jms/400021169.png"
+          },
+          {
+            "order": 157,
+            "skill": "オーバーロード：テンプラーオンスロート",
+            "targetLevel": 20,
+            "statSlot": null,
+            "icon": "./new_400021168.png",
+            "sourceIcon": "/images/hexaskill/jms/400021168.png"
+          },
+          {
+            "order": 158,
+            "skill": "インヴォーク/オーバーロード：アズラス",
+            "targetLevel": 12,
+            "statSlot": null,
+            "icon": "./new_400021170.png",
+            "sourceIcon": "/images/hexaskill/jms/400021170.png"
+          },
+          {
+            "order": 159,
+            "skill": "オーバーロード：エターナルゲイズ",
+            "targetLevel": 20,
+            "statSlot": null,
+            "icon": "./new_192141500.png",
+            "sourceIcon": "/images/hexaskill/jms/192141500.png"
+          },
+          {
+            "order": 160,
+            "skill": "オーバーロード：エターナルゲイズ",
+            "targetLevel": 21,
+            "statSlot": null,
+            "icon": "./new_192141500.png",
+            "sourceIcon": "/images/hexaskill/jms/192141500.png"
+          },
+          {
+            "order": 161,
+            "skill": "オーバーロード：エターナルゲイズ",
+            "targetLevel": 22,
+            "statSlot": null,
+            "icon": "./new_192141500.png",
+            "sourceIcon": "/images/hexaskill/jms/192141500.png"
+          },
+          {
+            "order": 162,
+            "skill": "オーバーロード：エターナルゲイズ",
+            "targetLevel": 23,
+            "statSlot": null,
+            "icon": "./new_192141500.png",
+            "sourceIcon": "/images/hexaskill/jms/192141500.png"
+          },
+          {
+            "order": 163,
+            "skill": "オーバーロード：エターナルゲイズ",
+            "targetLevel": 30,
+            "statSlot": null,
+            "icon": "./new_192141500.png",
+            "sourceIcon": "/images/hexaskill/jms/192141500.png"
+          },
+          {
+            "order": 164,
+            "skill": "インヴォーク/オーバーロード：アズラス",
+            "targetLevel": 20,
+            "statSlot": null,
+            "icon": "./new_400021170.png",
+            "sourceIcon": "/images/hexaskill/jms/400021170.png"
+          },
+          {
+            "order": 165,
+            "skill": "オーバーロード：バルガルトライデント",
+            "targetLevel": 12,
+            "statSlot": null,
+            "icon": "./new_400021169.png",
+            "sourceIcon": "/images/hexaskill/jms/400021169.png"
+          },
+          {
+            "order": 166,
+            "skill": "アブソリュートレイン",
+            "targetLevel": 25,
+            "statSlot": null,
+            "icon": "./new_192141502.png",
+            "sourceIcon": "/images/hexaskill/jms/192141502.png"
+          },
+          {
+            "order": 167,
+            "skill": "アブソリュートレイン",
+            "targetLevel": 26,
+            "statSlot": null,
+            "icon": "./new_192141502.png",
+            "sourceIcon": "/images/hexaskill/jms/192141502.png"
+          },
+          {
+            "order": 168,
+            "skill": "オーバーロード：バルガルトライデント",
+            "targetLevel": 20,
+            "statSlot": null,
+            "icon": "./new_400021169.png",
+            "sourceIcon": "/images/hexaskill/jms/400021169.png"
+          },
+          {
+            "order": 169,
+            "skill": "アブソリュートレイン",
+            "targetLevel": 27,
+            "statSlot": null,
+            "icon": "./new_192141502.png",
+            "sourceIcon": "/images/hexaskill/jms/192141502.png"
+          },
+          {
+            "order": 170,
+            "skill": "オーバーロード：テンプラーオンスロート",
+            "targetLevel": 30,
+            "statSlot": null,
+            "icon": "./new_400021168.png",
+            "sourceIcon": "/images/hexaskill/jms/400021168.png"
+          },
+          {
+            "order": 171,
+            "skill": "アブソリュートレイン",
+            "targetLevel": 29,
+            "statSlot": null,
+            "icon": "./new_192141502.png",
+            "sourceIcon": "/images/hexaskill/jms/192141502.png"
+          },
+          {
+            "order": 172,
+            "skill": "プライマルフューリーⅥ",
+            "targetLevel": 14,
+            "statSlot": null,
+            "icon": "./new_500001136.png",
+            "sourceIcon": "/images/hexaskill/jms/500001136.png"
+          },
+          {
+            "order": 173,
+            "skill": "インヴォーク/オーバーロード：アズラス",
+            "targetLevel": 30,
+            "statSlot": null,
+            "icon": "./new_400021170.png",
+            "sourceIcon": "/images/hexaskill/jms/400021170.png"
+          },
+          {
+            "order": 174,
+            "skill": "プライマルフューリーⅥ",
+            "targetLevel": 15,
+            "statSlot": null,
+            "icon": "./new_500001136.png",
+            "sourceIcon": "/images/hexaskill/jms/500001136.png"
+          },
+          {
+            "order": 175,
+            "skill": "プライマルフューリーⅥ",
+            "targetLevel": 16,
+            "statSlot": null,
+            "icon": "./new_500001136.png",
+            "sourceIcon": "/images/hexaskill/jms/500001136.png"
+          },
+          {
+            "order": 176,
+            "skill": "オーバーロード：バルガルトライデント",
+            "targetLevel": 30,
+            "statSlot": null,
+            "icon": "./new_400021169.png",
+            "sourceIcon": "/images/hexaskill/jms/400021169.png"
+          },
+          {
+            "order": 177,
+            "skill": "プライマルフューリーⅥ",
+            "targetLevel": 17,
+            "statSlot": null,
+            "icon": "./new_500001136.png",
+            "sourceIcon": "/images/hexaskill/jms/500001136.png"
+          },
+          {
+            "order": 178,
+            "skill": "プライマルフューリーⅥ",
+            "targetLevel": 18,
+            "statSlot": null,
+            "icon": "./new_500001136.png",
+            "sourceIcon": "/images/hexaskill/jms/500001136.png"
+          },
+          {
+            "order": 179,
+            "skill": "プライマルフューリーⅥ",
+            "targetLevel": 19,
+            "statSlot": null,
+            "icon": "./new_500001136.png",
+            "sourceIcon": "/images/hexaskill/jms/500001136.png"
+          },
+          {
+            "order": 180,
+            "skill": "プライマルフューリーⅥ",
+            "targetLevel": 25,
+            "statSlot": null,
+            "icon": "./new_500001136.png",
+            "sourceIcon": "/images/hexaskill/jms/500001136.png"
+          },
+          {
+            "order": 181,
+            "skill": "プライマルフューリーⅥ",
+            "targetLevel": 26,
+            "statSlot": null,
+            "icon": "./new_500001136.png",
+            "sourceIcon": "/images/hexaskill/jms/500001136.png"
+          },
+          {
+            "order": 182,
+            "skill": "アブソリュートレイン",
+            "targetLevel": 30,
+            "statSlot": null,
+            "icon": "./new_192141502.png",
+            "sourceIcon": "/images/hexaskill/jms/192141502.png"
+          },
+          {
+            "order": 183,
+            "skill": "プライマルフューリーⅥ",
+            "targetLevel": 27,
+            "statSlot": null,
+            "icon": "./new_500001136.png",
+            "sourceIcon": "/images/hexaskill/jms/500001136.png"
+          },
+          {
+            "order": 184,
+            "skill": "プライマルフューリーⅥ",
+            "targetLevel": 29,
+            "statSlot": null,
+            "icon": "./new_500001136.png",
+            "sourceIcon": "/images/hexaskill/jms/500001136.png"
+          },
+          {
+            "order": 185,
+            "skill": "プライマルフューリーⅥ",
+            "targetLevel": 30,
+            "statSlot": null,
+            "icon": "./new_500001136.png",
+            "sourceIcon": "/images/hexaskill/jms/500001136.png"
           }
         ]
       }

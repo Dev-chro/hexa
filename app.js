@@ -1,4 +1,4 @@
-const MANIFEST_URL = 'assets/kawaii-sushi-hexa/manifest.json?v=3';
+const MANIFEST_URL = 'assets/kawaii-sushi-hexa/manifest.json?v=4';
 const ASSET_VERSION = '20260806-2';
 const LEGACY_STORAGE_KEY = 'hexa-skill-progress-v1';
 const STORAGE_KEY = 'hexa-skill-progress-v2';
